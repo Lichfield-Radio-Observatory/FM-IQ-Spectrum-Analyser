@@ -1,5 +1,5 @@
 @echo off
-rem FM IQ Spectrum Analyser V1.0 (Standalone) 281126 - installs numpy and matplotlib.
+rem FM IQ Spectrum Analyser V1.1 BETA (Standalone) 091226 - installs numpy and matplotlib.
 rem Not needed if you already use radioconda / Miniforge for GNU Radio.
 setlocal
 set "PY="

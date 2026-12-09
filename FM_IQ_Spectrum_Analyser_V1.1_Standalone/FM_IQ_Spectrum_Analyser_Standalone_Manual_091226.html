@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>FM IQ Spectrum Analyser V1.0 &ndash; Standalone version &ndash; Manual 281126</title><style>
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>FM IQ Spectrum Analyser V1.1 &ndash; Standalone version &ndash; Manual 091226</title><style>
 body{font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 20px;color:#222;line-height:1.5}
 h1{color:#1f3f7f;border-bottom:3px solid #1f3f7f;padding-bottom:6px}
 h2{color:#1f3f7f;margin-top:30px;border-bottom:1px solid #ccd}
@@ -13,7 +13,9 @@ pre{background:#f4f6fa;border:1px solid #d6dbe6;padding:10px;overflow-x:auto}
 .meta{color:#555}
 nav ol{columns:2}
 </style></head><body>
-<h1>FM IQ Spectrum Analyser V1.0 &ndash; Standalone version &ndash; Manual 281126</h1><p class="meta">File: <code>FM_IQ_Spectrum_Analyser_Standalone_281126.py</code> &ndash; runs without GNU Radio<br>Version V1.0 &ndash; 281126 &ndash; Andrew Thornett &ndash; astronomy.me.uk &ndash; andrew@thornett.net</p>
+<h1>FM IQ Spectrum Analyser V1.1 &ndash; Standalone version &ndash; Manual 091226</h1><p class="meta">File: <code>FM_IQ_Spectrum_Analyser_Standalone_091226.py</code> &ndash; runs without GNU Radio<br>Version V1.1 BETA &ndash; 091226 &ndash; Andrew Thornett &ndash; astronomy.me.uk &ndash; andrew@thornett.net</p>
+<div class="note"><b>BETA software &ndash; disclaimer.</b> FM IQ Spectrum Analyser is amateur-produced software and is kept permanently in beta. It comes with <b>no guarantees of any kind</b>: no guarantee that it works correctly or that its results are right, and no guarantee of security. The author accepts <b>no liability for any damage or loss</b>, however caused, from using it. <b>Use it at your own risk.</b><br>Please report any problems you find to <a href="mailto:contact@astronomy.me.uk">contact@astronomy.me.uk</a>. The same disclaimer is shown at the bottom of the program window and under the About button.</div>
+
 
 <nav><b>Contents</b><ol><li><a href="#what">What it does</a></li><li><a href="#install">Installing</a></li>
 <li><a href="#start">Starting</a></li><li><a href="#window">The window</a></li><li><a href="#displays">Reading the displays</a></li>
@@ -29,7 +31,7 @@ done on the whole file at once rather than played in real time, so it is quick e
 <code>Install_FM_IQ_Spectrum_Analyser.bat</code>. It installs numpy and matplotlib with pip.</li></ol>
 <p>On Linux/macOS: <code>pip install numpy matplotlib</code> (and <code>python3-tk</code> on Linux if Tk is missing).</p>
 <h2 id="start">Starting</h2>
-<ol><li>Double-click <code>Run_FM_IQ_Spectrum_Analyser.bat</code> (or run <code>python FM_IQ_Spectrum_Analyser_Standalone_281126.py</code>).
+<ol><li>Double-click <code>Run_FM_IQ_Spectrum_Analyser.bat</code> (or run <code>python FM_IQ_Spectrum_Analyser_Standalone_091226.py</code>).
 It finds Python in PATH, radioconda, Miniforge3, Miniconda3 or Anaconda3.</li>
 <li>The program window opens and then the <b>Open</b> dialog appears: choose your IQ file.</li>
 <li>Check the <b>file settings</b> dialog (format, sample rate, centre frequency, data offset, swap I/Q) and press OK.</li>
@@ -146,8 +148,10 @@ A wrong sample rate makes everything look stretched or squashed and the audio so
 Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). You may use, study,
 share and modify it; if you distribute a modified version (or run it as a network service) you must make your
 source code available under the same licence. There is no warranty.</p>
+<p><b>Problems and feedback:</b> please write to <a href="mailto:contact@astronomy.me.uk">contact@astronomy.me.uk</a>. See the BETA disclaimer at the top of this manual.</p>
 <h2>Version history</h2>
 <table><tr><th>Version</th><th>Date</th><th>Changes</th></tr>
-<tr><td>V1.0</td><td>28/11/2026</td><td>First release.</td></tr></table>
-<p class="meta">FM IQ Spectrum Analyser standalone V1.0 &ndash; 281126</p>
+<tr><td>V1.0</td><td>28/11/2026</td><td>First release.</td></tr>
+<tr><td>V1.1</td><td>09/12/2026</td><td>Software declared permanently BETA. Disclaimer added to the program and to this manual. Problem reports and feedback now go to contact@astronomy.me.uk.</td></tr></table>
+<p class="meta">FM IQ Spectrum Analyser standalone V1.1 &ndash; 091226</p>
 </body></html>

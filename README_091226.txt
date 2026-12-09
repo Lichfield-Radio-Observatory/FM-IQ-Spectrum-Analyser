@@ -1,0 +1,47 @@
+FM IQ Spectrum Analyser V1.1 BETA - 091226
+Andrew Thornett - astronomy.me.uk - andrew@thornett.net
+Licence: GNU AGPL-3.0-or-later
+Problems and feedback: contact@astronomy.me.uk
+
+BETA SOFTWARE - DISCLAIMER
+This is amateur-produced software and is kept permanently in beta. It comes with
+no guarantees of any kind: no guarantee that it works correctly or that its
+results are right, and no guarantee of security. The author accepts no liability
+for any damage or loss, however caused, from using it. Use it at your own risk.
+Please report any problems to contact@astronomy.me.uk.
+
+Processes an FM IQ recording and plots its spectrum on the screen. You choose the
+file after the program opens. The file settings are detected automatically and
+can be edited. Shows the RF spectrum, waterfall, tuned channel, demodulated FM
+multiplex (pilot, stereo, RDS) and audio spectrum. It can also play the audio,
+produce a whole-file report, export the audio as a WAV and save a results archive.
+
+CONTENTS
+  FM_IQ_Spectrum_Analyser_V1.1_GRC\
+      FM_IQ_Spectrum_Analyser_091226.grc            GNU Radio version (all Python embedded)
+      FM_IQ_Spectrum_Analyser_GRC_Manual_091226.html
+  FM_IQ_Spectrum_Analyser_V1.1_SmallBlocks\
+      FM_IQ_Spectrum_Analyser_SmallBlocks_091226.grc    same processing built from small blocks
+      FM_IQ_Spectrum_Analyser_SmallBlocks_Manual_091226.html
+  FM_IQ_Spectrum_Analyser_V1.1_Standalone\
+      FM_IQ_Spectrum_Analyser_Standalone_091226.py  runs without GNU Radio (numpy + matplotlib)
+      Run_FM_IQ_Spectrum_Analyser.bat              start it (drag an IQ file onto it to open it)
+      Install_FM_IQ_Spectrum_Analyser.bat          only needed if you do not have radioconda/Miniforge
+      FM_IQ_Spectrum_Analyser_Standalone_Manual_091226.html
+  Test_IQ_file\
+      SDRSharp_20261128_210000Z_98500000Hz_IQ.wav  4 s synthetic stereo FM station with RDS,
+                                                   250 ksps 16-bit, 98.5 MHz, 1 kHz test tone
+
+QUICK START
+  GNU Radio: open the .grc in GNU Radio Companion 3.10 and press F6, then choose
+  your IQ file and confirm the settings.
+  Standalone: double-click Run_FM_IQ_Spectrum_Analyser.bat.
+  Each program has a Manual button that opens its manual.
+
+Suggested location: D:\FM IQ Spectrum Analyser\
+
+VERSION HISTORY
+  V1.0  28/11/2026  First release.
+  V1.1  09/12/2026  Software declared permanently BETA. Disclaimer added to the programs,
+                    manuals and reports. Problem reports go to contact@astronomy.me.uk.
+                    GNU Radio versions: modern Throttle block (blocks_throttle2).

@@ -1,16 +1,16 @@
 options:
   parameters:
-    author: Andrew Thornett (astronomy.me.uk, andrew@thornett.net)
+    author: Andrew Thornett (astronomy.me.uk, andrew@thornett.net; problems to contact@astronomy.me.uk)
     catch_exceptions: 'True'
     category: '[GRC Hier Blocks]'
     comment: ''
     copyright: GNU AGPL-3.0-or-later
-    description: Choose an FM IQ file when the program opens, then see its RF spectrum, waterfall, demodulated MPX and audio spectra; whole-file report, audio export and archive. All Python is embedded in this .grc file.
+    description: The same FM IQ processing built from small GNU Radio blocks so every step and connection is visible. BETA software - amateur-produced, no guarantees of any kind and no liability for damage or loss; use at your own risk. Report problems to contact@astronomy.me.uk.
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: fm_iq_spectrum_analyser
+    id: fm_iq_small_blocks
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -21,7 +21,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: FM IQ Spectrum Analyser V1.0 (GNU Radio version) 281126 - A. Thornett
+    title: FM IQ Spectrum Analyser V1.1 BETA (small-blocks version) 091226 - A. Thornett
     window_size: (1500,1000)
   states:
     bus_sink: false
@@ -40,9 +40,14 @@ blocks:
     source_code: |
       # -*- coding: utf-8 -*-
       """
-      FM IQ Spectrum Analyser - core engine  (V1.0, 281126)
+      FM IQ Spectrum Analyser - core engine  (V1.1 BETA, 091226)
       Author : Andrew Thornett - astronomy.me.uk - andrew@thornett.net
       Licence: GNU AGPL-3.0-or-later
+      Problems and feedback: contact@astronomy.me.uk
+
+      BETA software - amateur-produced, kept permanently in beta. No guarantees of
+      any kind (that it works, that its results are right, or of security) and no
+      liability for any damage or loss. Use it at your own risk.
 
       Reads FM IQ recordings (WAV / RF64 IQ from SDR#, HDSDR, SDRuno, SDR Console,
       SDRangel .sdriq, SigMF, GQRX / rtl_sdr / HackRF / GNU Radio raw files),
@@ -70,11 +75,18 @@ blocks:
       import numpy as np
 
       APP_NAME = "FM IQ Spectrum Analyser"
-      APP_VERSION = "V1.0"
-      APP_DATE = "281126"
+      APP_VERSION = "V1.1"
+      APP_DATE = "091226"
+      APP_STATUS = "BETA"
       APP_AUTHOR = "Andrew Thornett"
       APP_WEB = "astronomy.me.uk"
       APP_EMAIL = "andrew@thornett.net"
+      APP_CONTACT = "contact@astronomy.me.uk"
+      APP_DISCLAIMER = ("BETA software. This is amateur-produced software and is kept permanently in beta. "
+                        "It comes with no guarantees of any kind: no guarantee that it works correctly or that "
+                        "its results are right, and no guarantee of security. The author accepts no liability "
+                        "for any damage or loss, however caused, from using it. Use it at your own risk. "
+                        "Please report any problems to " + APP_CONTACT + ".")
       TWO_PI = 2.0 * math.pi
       AUDIO_RATE = 48000
 
@@ -846,7 +858,7 @@ blocks:
       def summary_text(res):
           s = res["stats"]
           L = []
-          L.append("%s %s (%s) - analysis summary" % (APP_NAME, APP_VERSION, APP_DATE))
+          L.append("%s %s %s (%s) - analysis summary" % (APP_NAME, APP_VERSION, APP_STATUS, APP_DATE))
           L.append("Generated: %s" % datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S"))
           L.append("")
           L.append("File            : %s" % s["path"])
@@ -880,6 +892,9 @@ blocks:
           L.append("Analysis time   : %.1f s" % s["analysis_seconds"])
           L.append("")
           L.append("%s - %s - %s" % (APP_AUTHOR, APP_WEB, APP_EMAIL))
+          L.append("")
+          import textwrap
+          L.extend(textwrap.wrap(APP_DISCLAIMER, 78))
           return "\n".join(L)
 
 
@@ -1042,224 +1057,240 @@ blocks:
       # Manuals (embedded copies, written out if the HTML file is not beside the program)
       # ----------------------------------------------------------------------------
       _MANUALS_B64 = {
-          'grc': ('FM_IQ_Spectrum_Analyser_GRC_Manual_281126.html', (
-              'eNqtW2lz28ay/c5fMU+pOGRdbqKWyKSserJlOc6NYllS7OSTCgQGJC6xGQOIYlL+7+90zwKQgpzcqpeUJRGYpaeX09vw9H8uPry5'
-              '++P6rViWSXx2Sj9F7KWLV3syHbx7vYdH0gvOThNZesJfeoWS5au9qgwHJ3hXRmUszy6vxPuP4jaXfllUiThPvXijZCE+7Q/H4kUa'
-              'eGo5E+9+/U3ceEGUiQdZqChL3ZsrL628WExO9vcnx6cjveapKjf41ZlnweavMEvLQeglUbyZ3spFJsVv7/vnReTFfeWlaoDNonCW'
-              'eI+DdRSUy+nLk3H+iM/FIkqnk8P8UXhVmc1yLwiidDEdiwm997M4K6bfTSaTWRylcrCU0WJZTveHR187y/2/zOv98CD8MZzNsyKQ'
-              'xWCelWWWTA+wpMriKBD2vVnbDjjOH7HIZGcRTdGgzPLpAVGwveh+vajvB5h+YKcfHByNfwy/dkpvHsu/zCy8i71cyan9wx54H0uL'
-              '8UyzYn88/h4Tl/0yMBOb+8znvuPKER6fgCiIp4x8Lx54cbRIpyB2VsrH0nyMZVjSen/NPX+1KLIqDabfyRMpw5OvHT8LZH81D7Ze'
-              'hhP8f+y2od0P67MXUIlKEUNnTSm/yVKQ6Kl+kqWZyj1ffu3khdxe+DA8Dr3Z01MFx8FcNnYkVmc4Vhhn68HjlHTha2eYZuXOemF4'
-              'IseWMDro9LBeVI7n4/HYLQpOif1JrWWa6Vi2jPJt3rwMj6X/3KoT3xtP/L9flczPasPRERQ09R5EFtOjKknVdPK1czrSJnM60hZL'
-              'lnPWOV3u/z/bJxY8zYUP4ahXe0TX3tllFMupOCXxY7P79x/v7Wb3drN7PX24KPzTEQ8U3XrLN1mSeyltejDcH/dO58XZJ0PFFpF6'
-              'EffxPA0KuRZ3y6xIZVm6554qC+hNsgHfhtWqfs7j/7c044f4cTrKzzqdU7ATHDuD2pUyLdXpaH52mgEP4+js1BPLQoav9r5bL71y'
-              '7+wzfoqoFEEmMc4Dv2nQ1sBUysAM3GSVoI9uZGd7qCq9Aove0i9ogCiXUuRFtii85JnFfdBYZLHaY2rpr+fWDiKVx94GI2+gEXZ1'
-              '+/SZ5ecVwCjlOXlWlH1AJ0lIPtIn4qDwCn8ZPcjndg2zIvFKLHBb5TRHBqR9IVRElJv8WZ5FqYoCuXf2nn8zpWSvYES+fG4rnL4C'
-              'Iu6d3ek/1DLLiIvPbBFHvkx9DP9F/1EPG5GsR6QE0IXlRETBq702aS8nICE/u1tGykqJfvtSKanAHKFNrZA+zJ0YTvzK46xUWEMJ'
-              'ZU0Qek0HVH4hZToUn5cypU2yXKaKVcbHSZTsMBfAuRm9LWkUi07Y5/gDJ18sG9ZLO4IPa9UXMaQ0ZQU/rbQu07yby5oOFqdYeyXA'
-              '0YtjkYW89HqZYW19CohvjmH9mv80oqxSvIDylrDRHxRFBmkq451RgUyyoIo90gFwJqlioGMsH0X36vr3Xk3GOiqXmiEgRGYij8Cy'
-              'vv2kqvnA94oiAmQRwTcXtzv7aBW1y/V5VP0cnJdxKKKQOauwmb9kbqdDI31wh8R6LgABfPYBM9fRV7ApEChgacYzLQJARVTIhri7'
-              'cCriP5UqxZr1RrG88KbHNAWFtyZNEFEqvI6SuVeANzh+GmTrofiDBA8l8mLlDG6XjfpIW3JiWj2on/h8/kkfXnkPktTRmCrGsyoV'
-              'UkEESnRZJfvize0nEXilB1ZXCVzOpidgvRgdUkAkKiWHWn1I5R0u0bHWRVSWpLSpuN4AT1PHc/MRY8BMmcxlQCoU1VZNLoBpJn5O'
-              '6RFY6OFfmtUsGeYbHgM+Z2IlZa51JCqHos1rEDlaJrCtqrQiX5PFbCEJ0VVU6dDAvjH1VrxmWzd2U+9J/knT0kJHX8jhYigopskA'
-              '04FHhv6ZpQumR6kfVwHITKsk3/TBqY/lEfMNeEkSiaN5b1hr9vlTOOkqKUUL1CoHtds4u7UcYg5EJNCwImAxa1XqZjnZMBy885La'
-              'msgjKWMuWBjShF6QzHpNs3E8/KYjY15msSbkA1Duvw4WoGgtDG8c7xrKDZ1D9Hl2iSiFfuNsBdPx4ruXx0eHM/H2UfoVtEv7uF5T'
-              'lxYylaR5igUCFVHNE2xLBaygMzAeBEhCMuB8nkvkRo6HGr9Jmwrr/RprkDFhEQ0yCETAL9VcjfFbQ8gahh3IEgyCDLpa4DBXL8kJ'
-              'oUFwX8CXlTCfsJBfKri1Tb9DNk1WjLUxdu3l4v3oI477Zin9FYyjz3i9IIiAtWppabhaI25aaAzJNUNx1n8TbTvkWyxQAKzaH/XZ'
-              'MbDRajin5STgUCF3gIoB+kKYg9I7aHdHAxMP8jUwWHvkzmkQPdhIE56DggMe/u7mjZBBVEK8xtLTzPBOGVE4SdD4Bw+5IsUHoAOM'
-              '2zCDwdbQIzjsdCfDQ3GlcpCFdElc/fQneHVnXWxE3g3CTGHMmOowxXKAdAVEg1QGyi0Qxzsea7UrMHofJvfRl3vrX+6NUymAelbf'
-              'AzgWv6T9CGs0qHa6enauIfZvF+n1hTVuLBQiTczW5M435BpsTJZ6iSR5qVWUM61snpqZOzDZFnmyZXNeimpAgX9L+xKZ/JI/b4dQ'
-              '9HCEkR09PODkQbC/6SLX7OFlUD8n6vriH6k9q1Qs00W5HOpFtra5g2IamxDdFUTsNvq8jBAQGA0FJ2p322e3mtppYZElzKLdrYfi'
-              'VqOljet29T4k5B122O4jJiWwIdPpKDoTYGDT6MkJkUfUUVaZtZ2H4ikI2Z0Chvq6yLzAR/IjPl9eMZ50fzwSOCuO9BBxqNZH6WPM'
-              'j8z2PQEjwtxfEWBla4r0hJ37ZOr+8fZMciLlOhusvY32eeAX5CSrwgQhpYxjOGbDBdV2jHMdz6TuHLfa4Whc0B4LXO1CBAKcYS/T'
-              'a1voE2XCNTvGJMlJ28DrTEV0HnIpbAHd72td+Bmu2cAXdsuzKOVgTQdPxgu3LfpLluUmqLHnIEqFtyBk80oTLgLCUVtZaSM0+AOs'
-              '+S3VT/tbCZpYZOJLFUHx6vlte7PBeog8EUk5ZzMcOkreaF/kIa5Zm2xiC7+kcfU2aNKBFmKN2tpYnpiKgFyxZipNFc8cVHmrRD5/'
-              'I5K2TEI4M5cxo/6T+W9NyskagtC2eaZvTrzV0S/BYaRsDPyPZ+tyhxv7wTgprJTwm8Yc/GDkI9x/6xGI2HMaGYolAMQFGciTsnUq'
-              'DIwKhDAyFt2Cqo6DJVsMYuTeVID8wkP5B44YNc1RAg0CK4N+hypXcLixlsfl5R1m/CmH4ipDqD6AZ8J6f2ZZomYiiYIA3PeR866M'
-              'o00yCE47BLWD7H9XKWCUXx6cNXJHPDxwmUGd2D5NIDkN5mLYM9jJnJs77AKwmbzSRVWEwp0QiEyl0xzWs4SZCm9Oob7FM5Q7wYlz'
-              'eAwCMlAUrWAxjx47UWPCmink0StVsVM0hi2hIMUPqnPxxoVNlMl5BrmG4hf5IGOt+lgreI1JIIdSK2BFWCF11nLpBq8vbyHCMY0h'
-              '5cMK8Dtr0khYQmxZe37xxqRW4OJnm387nl7WTs0vMoXApIzgpivtoXNvQf4P1UAg7SvyNtrriUuWXR8k0oLIq1Dk0FCsAVijmp8l'
-              '+inwhQMhLEtJWE3QjoMyRH1IDcOseMhNLelk1k8B/0PsrOWsZxvUAMYBgqiIkVkNaKzEWSALtQOCqpgIBrhsEpQXC6pFY2Mt7VqK'
-              'NbXfqCw0lBTCiIx7JQYozhONumIF5/Sz7dDxRRx8qbLZ3FOSnOOLgj9CrrXCWnaUBULhBChqai4WG0xY5GT6JDCK2sKig7GAVltS'
-              '9tkZO1C6QnXTAjiE2aWysviXYCjptWDa/sut6beNMgskAgV1uR80wityHY9xZp5IG+DbcxInU1OcadlrcuBWOzpo2zaIQqubJjzS'
-              '9L8A0FWALn0KG+Cx+z84qRfa2uzox60dUBriggaclyFWB5AcnVAXo9c8aUIlrwaUvMjjSiXpjNIBCykte2IwdP54vH026BTZKPSK'
-              '/XCjaIUj8bN1pKjIgZ/NRRsu5BzhK2CGtJLxA+gJ55yjkMAhSRNLoDiMOi46c6EeBWVNMO2L+nnqgrzesHMu1tJbUfhHNG2ceHUc'
-              '6mlKqXKCEUWkGLmyNYoHSiwhIZwRpuZwPJKqYTc6mUwpbI9558ur2l7Pt6p1W36Euj3G4WskCeRAJjm8aKRchUnbghmm4aVPUQyH'
-              'KwRD4pDVZcfH/ReFbevuvhXBGKrJX2rzsLVDDp51YEl4nYFeuCg4a0WCPRy/PNZxJZWDC8wWkLlGVl3KjcpeIzv2OnVxyGTIOkIL'
-              'Cfy5jqfRUwcNOH+zvtuta7V1noRC34pLcjhL0NMxpysBd56UFvUAkvVW2fhp3dWiaRgV0DyUyZT0WXfN862asU6w9YF+IPXO4jmy'
-              'dsqcKYLpU3TkSplcvMwjv6wK9vFkybZkyUXWgjxeYN18XdXxuY2I3pR1gJyI9RnUIIU1aQ5CpDxnt4lgY9Vp5DvNarQxza55hmIy'
-              'h1NQ9ZSOCmvVsED7xxlclrYfLUpEZgwKBE8gN0ZoEm9qg2gNdI1+Xbhk9DktM8mBXwEskK2Ay7bxQPmh4yHXnblKvH88mONvtjVt'
-              'KbwpZ6eqWlDeCl5yXSDSm5qkAnLipwSTppBxf3nFZN9fXFxd/fHHEOBkig/18Z4Px80ZXYKCEgWapIzNgE/9yWz0Ii5nRMOLRTm7'
-              't4uZXV2NEJUaWBRRTzE2Mi8bbmmjtSokute/vuv1O7ob0mfdZvtvqLPnlJzVZMCJnEIASnGYdjGonhPueAEBOOne20cfabG2F6ud'
-              '3bvf7/CILMtW+kT359sPv/ZqK9KFG7t/F8JATvgW9myKc+usWClbld9Btb/vtpmeFfeY6tYScVs3kJqZIGEZNaqogwzWs8tIXPYX'
-              'K2thbcXLjk0Y/1mRUjSKlL269+FziZI2NCVKrunrbTu058Cx0RRL5zIkS3SlTN2a45ZcALBwjynuo9CSAnviqG4UKPZ3qUHDYWvk'
-              'duMaYXXsdqlz/WYgp5iBfNUE59dha0tgd3tx853ongMkqQlwc/fLAE+gIj9d4Hdf4EcFw+ziN2eQN7fXI/wLqqzHL4W+GiH5A3Eo'
-              'Zo1hY9ehX4fLQdoIa3sUJ6P949HkcHQwYfMnxFxoGZsncPUktokN3RG33FweH4ou2dyhePe651oyWb3RJUvbwExdMHC1MqJNq9Ps'
-              'acnOjdLketVjZMn1l1W66ndAnhtU1ytNIRQgcv/yBO4V//30J1oJjfP2xc4Y4Nz9zWVjRFugbHlal9X0Iioooi/u4oJBUNA2OaS/'
-              '6vpRw2od2cTeTSkNF9o2jRZXl092jBZJOCAjsdv+S2y9oqsX5tU3t6dxGrBQi8PVqgHKSBEsjeGhjQfvPt78vkPN4kvxeH9xfvf2'
-              '/u791dv7y5u3H+9v6GPoD9HT3CXDDw8ms53K7LZWkBTbtnaem6u/t1G62uWLz1owpC3EMPTpJygQQxxRDJ2MtkgRXWR8nB2yigNt'
-              'bkDMqEUNtdMLufcBXe10uZ+nd0ZWQD2CHfV6eTI8uqI8wFXcXagvU5MLJy0nLcr4Hkq1e7o5cGjoVye7xzhhhUOnAXEMNYIwBMe4'
-              '0BVEzdvJcAxvTiTSCQjlDFjzoerGlG4BtZD0E24tIXjsLvG7CO85nUWi1nsiAXUCGqNnaHQURidtyvWBAyFtQE8XRoV5qHz66Uf7'
-              'x7sbGLOrd9g/7rWmUruZt4aolazh+woBIF8UMZ9fbyjAyqmAOvqI2DMqWpCbdKlWLKNSTfCsWdFycj88Pnwy+/iwZTad/On0yD5+'
-              'wgkD5cq9PmydP6m317CFc3ItemcZ0TWvKRBxU9ppajDEMOI5mk6ema+ekvXgxZXkWMOsCXeNwKTrHN4u6rauXZ08az3W6dYbtxJ3'
-              '8oxqa0N5ZrZTwkbvkq4a7lGH5r3OhFzGhOR6ZZquuueik25qNCJmRKUL+Tp6nAkX/PCXSZ5cHMYzO4gTfGQazkW6CInKlTxkitBk'
-              'QAllPWg7xGoL2rgzFKEhQ/1jHv+RmlVcOaBFt8Ym3goik7X/oaNxaVJfHyDiv1SAIIpzt9NHLg2HVK2gQboqz91UF+R++25YSwvy'
-              'NVKwlTPun7N5izXbTmzDr5u7K1eUcclavnf1tRYTKk81D3VjPjK3Xwppyq+mIaMvY+zGq6rfcZUWBLz93eJjaO4smJSFlqEQSpcp'
-              '+o2EIVJ90zt39YFCNgaZqz+W2U+aFzuMqNlgu+U78EycGpIOoevc7dnB1q/wjYmM6811W4g3p9aFeqqc36LkHjpR0P28bbmwVGux'
-              '1KUX3acnnqOMVV+FMSrN5ZKYGnQcpEq5au0Po/xC4ZFb/pp7cCa7dnfhGjrf2pV1McXv1B+AHVy+v6FgppS1r6fyOoRn+2nNajnf'
-              'EpN+lOiEP2s2Ocizm8AXQ/ZtyNFGxsfKw10zznW5gFA31a+oq+MXEWqtpG5TyoJy7EC3bF/t1BTbG51rcQ1QM2di9b2QtkaHS01Z'
-              'vKG/0eIogJkF5cA3pjZXc0CXAMFbV6l72obTJf0N5zuQop6yFRHqlm8jdc/SERLKWeOiUytz7sS7395TMXWltmw8JHuxnTsAyjd0'
-              'FG2ley5hbJtMvd6Nuflhqo4/oJGjkbubUaYZS7Co90wr8Za5NSAdGwQSFhdQYcd4xacaYENRwGtwT5N2nmPoZOeRrtmgkWKVqMNN'
-              'IY6DG9YORqSc1fOyPbeIytjU6v4eT9SqShJVuoc+GetwlOsXuuDXqOd2uJRCFbrSw/H0tqVXNao5R2NqCqADNsO5f/v36G1VAIB6'
-              'M+u4dD/pxyM5OGbcdASpOqQ/TyS1kJS7yci3PLn2P5gToCh74V174G9fTLuleYxD6ukltR6kHVmwA9tkxxQiHItQ7oweooCu09ep'
-              'jqaiby7jEnFgSABfgWJ/kzSGWAIzYrObvlMPev5KdMNNusj4usjwOdkuZNAVmKzFYXL/TwcoI7pwZYOR+iJNMyrQ6AupAwAQi7F8'
-              'TNwlKGHjUgLqQghr+Z0OafGAEjZ6UDOIh7Y2+m04pAMlviHX6Ee4CEnwDRUChYZTp8Z4S3hjQ6s23/38BRaURDiEGVH8QnHMwivA'
-              '2aBfh2w0hDpKI92Faecax1LWp7oEUj/euoTCFwMTjwq85bccEfEh9nDZgVojzAwIEaC0G4Ny062uI7iduQfll0/b9i17XkSq1K6X'
-              '8aVxAYVyzt1LTc3bAKZDYHg109dTt+8WEVPt7SLTNjSVTAhx5/ZSdNauLZrTfDPAVs15f0ep6//X+GFvBzipYG+qN5KuUqhG18o8'
-              'olIbeKswTBOZOw0uhlCul8yNg7H43qqeqR1v+aZtwdO3mZAyUkDS5RtGpFzUlQM2IlIkgam8KiLcC2m9fGWdjYON3a9GGKdK35Rx'
-              'FeQXfpZv8B2cMb6B89w3b9zd5GVZ5mo6Gu18FWfvbOcB3VK2sztuNu6DxmU2bfm+DhZo+xKPB4njS0MdJp9q6bB1o8GEI+fUcc7E'
-              'O76GGYtrIGPkCzNYPBwg+IEsqctSoDT77vqXAR4NMnxfix6Z8nQCIeOeDZl0FeCWLXXKpW20RCE6UeXMfssAUQRuLszpsrGnX0cg'
-              'yn6ziu4l09VQ25HBEbgiDQ/zEFEqR0sk9DUCSqv4FnFHh8TC557OA/jDXYf6mORvhBEj+9pC6h4sFKZAKad0DaeJ+27Vkg1205pC'
-              'fbKex7iGCw4szIc37H/bri3Q17XqxBg15/0RKUzjVic1B00A1B7/7Hy37J98ec1+N43ON+IvvuFM9IXWzv8BDU4Hug=='
+          'grc': ('FM_IQ_Spectrum_Analyser_GRC_Manual_091226.html', (
+              'eNqtW2lz20bS/s5fMa9T65C1vEQdkUVFtbIlOc5GsSzJdvJJBQIDEksQgDGAKCbl//4+3XMAoEAnW7VJWRLBOXr6ePoanP7fxfs3'
+              '97/fXIpFsYrPTumniL1k/uMLmQzevn6BR9ILzk5XsvCEv/ByJYsfX5RFODjGd0VUxPLs6lq8+yDuMukXebkS54kXb5TMxae94Z54'
+              'mQSeWkzF218/ilsviFLxKHMVpYn75tpLSi8W41d7k8nR6UiveaqKDX51Zmmw+TNMk2IQeqso3pzcyXkqxcd3/fM88uK+8hI1wGZR'
+              'OF15T4N1FBSLk1fH4+wJn/N5lJxMDrIn4ZVFOs28IIiS+clYTOh7P43T/OS7yWQyjaNEDhYymi+Kk73h4dfOYu9P8/VeuB/+EE5n'
+              'aR7IfDBLiyJdnexjSZXGUSDs92ZtO+Aoe8Iik61FNEWDIs1O9omC5qJ71aK+H2D6vp2+v384/iH82im8WSz/NLPwXexlSp7YP+yB'
+              '97C0GE81K/bG439g4qJfBGZifZ/ZzHdcOcTjYxAF8RSR78UDL47myQmInRbyqTAfYxkWtN6fM89fzvO0TIKT7+SxlOHx146fBrK/'
+              'nAWNL8MJ/j9y29DuB9XZc6hEqYih07qU36QJSPRUf5Umqco8X37tZLlsLnwQHoXe9PmpgqNgJms7EqtTHCuM0/Xg6YR04WtnmKTF'
+              '1npheCzHljA66MlBtagcz8bjsVsUnBJ7k0rLNNOxbBFlTd68Co+kv2vVie+NJ/5fr0rmZ7Xh8BAKmniPIo3pUblK1Mnka+d0pE3m'
+              'dKQtliznrHO62Psf2ycWPM2ED+GoH18QXS/OrqJYnohTEj82e3j34cFu9mA3e9DTh/PcPx3xQNGttnyTrjIvoU33h3vj3uksP/tk'
+              'qGAiX1/enzt69Eru43kS5HIt7hdpnsiicM89VeRQntUGzBuWy+o5j/9XYcYP8eN0lIFTQfRoj0W6AXibnfHGKg2LtZdLt0QQKQyM'
+              'VjIfno5mZ2IXgyMlvJVXyDIfZHkalL4MqsVABw1YyqwQmcxXXiKTIt6IKBEzcHUo3hXCT1dSiXVULASISVIxL73cSwqJp2mIJTZi'
+              'GSUBEXEi6l+LYuEVIirEOs2XCuvkOYjD6mluv1Iil6qM8ZuoyQn7+kxUYx3soqRf5lGxGYLHkpAUnBOe74NwZciKI28WxRgjQvoO'
+              'ZAU4+FzSdnGqFBHYF4t0LaFcwvdKJYO+CPN0JUoFxQc5Q1rqo5JENOjbpGUu0nUCwtSSuUxKcRNLD0NymaV5wfuAr8DElaIJIgQv'
+              'RJGKU08schlCPb0oLlIgZFJ4fvGvLZV4cbbji9ORd6ZPq7yVrImbBKYWRBakVOD7EJoP91MUOAQJKgnStZCevxAFxguPB9CsNJOJ'
+              'DHAQaNlZp9M5hQGTggHoCsidOXSawgPH0Zkj/7s1RPXi7LORZZBKRaSdjmhQY2AiZWAGEiPooxvZaQ5VhZdj0Tv6RaynY4CL89xb'
+              '7VicuJSnsXrB1NJfu9YGp7LY22DkLTDIrm6f7lh+VsL9JTyHxAolLAkT5JMRcgAF9RfRo9y1K3QOVoYF7sqM5sDKYI7M+WKT7eRZ'
+              'lKgogJm/499anPAQYES22LUVTl9C316c3es/oAwpcXHHFnHky8TH8F/0H9WwEcl6REoAXVhMRBT8+KJN2osJSMjO7hfQISMl+u1L'
+              'pYABXmKwB9YNB0MMJ35lcQrTJBNXFpNSra/Kz6VMhuLzQia0Camlth0fJ1GyY5V6St8WNIpF55Qdf+Dk80XNX9COZBSqDxx4lCca'
+              'TUutyzTv9qqig8Up1gDFPPTimPCFhqwXaSzNKSC+GYb1K/7TiKJMCD0Lr4BX+F5RLJokMt4aFcgVcDb2SAfAmRXwLcpi+SS61ze/'
+              '9SoyGFKZISBEpiKLwLK+/aTK2cD38jySORN8e3G3tY9WUbucxs3qOTgv41BEIXNWYTMAAnE7GRrpgzsk1nMCPT77gJnr6NMIx87F'
+              '095EiwBQEeWyJu4uXJX4T6mA9Kw3iuWFb3pMU5B7a9IEwiuvo2QGXC+kAaqh+J0EDyXyYuUMbpuN+kgNOTGtHtRPfD7/pA+vvEdy'
+              'adZUMZ5VybqYLqtkX7y5+wTXUHhgdblCkLPpscdIw5BCcDgDOdTqQyrvcImOtYYLKiQD780GLihxPDcfI3ZGcjWTAalQVFk1BR1M'
+              's/aTeETuF/+StGLJMNvwGEUOZCllpnWEHFNbnELkaJnAtsrCinxNFtNAEqIrLxN9LGfqrXjNtm7sptqTIiJNSwsdfSGH86GgKDoF'
+              'TAceGfpnli6YHiV+XAYgMylX2aYPTn0oDplvwEuSSBzNesNKs8+fw0lXIQhogVrloLaJs43lEOwgBoaG5YEODFiVumlGNoyQ0oVk'
+              '2prIIyljLlgY0oRekMx6dbNxPPymI2NeprEm5D1Q7r8OT6FoLQyvHe8Gyg2dQ75zdoW4mH7jbDnT8fK7V0eHB1Nx+YTgCdqlfVyv'
+              'rktzBASkeYoFAhVR9RM0pQJW0BkYDwKkvSlwPssksnHHQ43fOm4y3q+2BhkTFtEgY8KV+mqM3xpC1jDsQBZgEGTQ1QLvUyCUEUKD'
+              '4L6ALytgPmEuv5Rwa5t+h2yarBhrY+zay8S70Qcc981C+ksYR5/xek4QAWvV0tJwtUbgNdcYkmmG4qz/Jtq2yLdYoABYlT/qs2Ng'
+              'o9VwTstJwKFCtgoVA/RRVKj0Dtrd0UBEhomFwcojN5IAeA4KDnj429s3QgZRAfEaS0fUq3mnjCicJGj8o4fqBMUHoAOM2zCDwdbQ'
+              'IzjsdCfDA3GtMpCFBF1c//RHT8ebNlyENBV0Nk0w1WGK5QDpio0kAZQNEMd3PNZqV2D0Plw9RF8erH95ME4lB+pZfQ8ikyIw1mhQ'
+              '7XT17ExD7F8u0usLa9wx5QIxUJDc+YZcg43JEoqpIS+1jDKmlc1TM3MLJtsiT7ZsroSg/pTj38J+idrRgj83Qyh6OMLIjh4ecLoq'
+              '2N90Ud3o4cugek7U9cXfUntWqVgm82Ix1Is0trmHYhqbEN0lROw2+ryIEBAYDQUnKnfbZ7ea2GmcIRGLtrceijuNljau29b7kJB3'
+              '2GG7j5iUwIZMp6PoTICBdaMnJ0QeUUdZRdp2HoqnIGR3CkqP89QLfGRP4vPVNeNJ94dDgbPiSI8Rh2p9FNvG/Mhs36OkEHN/RYCV'
+              'rinSE3bus6l7R82Z5ESKdTpYexvt8/o2wTZBSCFjpKHScEG1HeNcxzOJO8eddjgaF7THAle7EAElouxlem0LfaLaS8WOMUly0jbw'
+              'JlURnYdcCltA9x+VLvwM12zgC7tlaZQUNrl0Xrht0V/SNDNBjT0HUSq8OSGbV5hwERCOat5SG6HBH2DNx0Q/7TcSNDFPxZcykkVt'
+              'ftvebLAeIk9EUs7ZDIeOkjfaF3mIa9Ymm2jglzSu3gZNOtBCrFFZG8sTUxGQ6wKF0lTxzEGZtUrk8zciacskhDMzGTPqP5t/aVJO'
+              '1hCEtvUzfXPinY5+CQ6p5qNj4L89WxfY3Nj3xklhpRV/U5uDH4x8hPuXVGZw5zQyFAsAiAsykCdRscLAqEAII2PR5VrPYMEWgxi5'
+              'dyJAfu6h4AhHjCr6aAUNAiuDfodqpXC4sZbH1dU9Zvwhh+I6Rag+gGfCen+k6UpNxSoKAnDfR867NI52lUJw2iGoLWT/q0oBo/xi'
+              '/6yWO+LhvssMqsT2eQLJaTCXX3dgJ3Nu5rALwGbyShdVEQp3QiAyFeszWM8CZiq8GYX6Fs9QYAcnzuExCMhAUbSExTx5vqnicZjB'
+              'TCGPXqqSnaIxbAkFyb9XnYs3LmyiTM4zyDUUv6BUFmvVx1rBa0wCOZRaASvCEqmzlks3eH11BxGOaQwpH1aA31mTRsISYsva84s3'
+              'JrUCFz/b/Nvx9Kpyan6Oil1fF7BK7aEz1PLg/1B/BtL+SN5Gez1xxbLrg0RaEHkVihwaijUAa1SjMiY/Bb5wIIRlKQmrCNpyUIao'
+              '94lhmBUPuakFncz6KeB/iJ21nPVsgxrAOF1MBLuMBtRW4iyQhdoBQWVMBANcNisUtHPqfmBjLe1KihW136gs1JQUwoiMe9V1XFrO'
+              'qCtWcE4/bYaOL+PgS5lOZyh0knN8mfNHyLVSWMuOAkVatQKKmpqLxQYTFjmZPguMorawaH8soNWWlD12xg6UrlEetQAOYXapkSH+'
+              'qcvGvRZM23vVmH5XK7NAIklVS4e+oquY6XiMM/OVtAG+PSdxMjHFmZa9JvtutcP9tm2DKLS6acIjTf9LAF0J6NKnsAEeu//942qh'
+              'xmaHPzR2QGmICxpwXoZYHUBydEJ9s179pCsqedWg5GUWl2qVTCkdsJDSsicGQ+ePxs2zQafIRqFX7IdrRSsciZ+tI0VFDvysL1pz'
+              'IecIXwEzpJWMH9wnUBkKCRyS1LEEisOo46IzF+pRUFYH076onicuyOsNO+diLb0lhX9E08aJV8ehnqaUKicYgbI/I1eKXgmIWUBC'
+              'OCNMzeF4JFXNbnQymVDYHvPOV9eVvZ43qnUNP0L9RePwNZIEciBXGbxopFyFSduCGabhpU9RDIcr3HE4YHXZ8nH/RWHburtvRTCG'
+              'avKX2jxs7ZCDZx1YEl6noBcuCs6am0QH41dHOq6kcnCO2QIy18iqS7lR0atlx16nKg7ZjgZHaCGBP9fxNHrqoAHnr9d3u1WttsqT'
+              'UOhbckkOZwl6OuZ0JeDOs9KiHkCybpSNn9ddLZqGUQ7NQ5kMrSrWXfO8UTPWCbY+0Pek3mk883LOnCmC6VN05EqZXLzMIr8oc/bx'
+              'ZMm2ZMlF1pw8XmDdfFXV8blxjW6odYCciPUZ1CCFNWkOQqQsY7eJYGPZqeU79Wq0Mc2ueYZiModTUPWEjgpr1bBA+8cpXJa2Hy1K'
+              'RGYMCgRPIDdGaBJvKoNoDXSNfl24ZHSXlpnkAF1BYGpBXLaNB8oPHQ+57sxV4r2jwQx/s61pS+FNOTtV5ZzyVvCS6wKR3tQkFZAT'
+              'PyWYNIWMh6trJvvh4uL6+vffhwAnU3yojrc7HDdndAkKShRoyzM2Az71J7PRy7iYEg0v58X0wS5mdnU1QlRqYFFEPbcSo8SGW6ZF'
+              'aVRIdG9+fdvrd3Q3pM+6zfZfU2fPKTmryYATOYUAlOIw7WJQPSfc8QICcNK9yycfabG2F6ud3fvf7vGILMs1Jrs/373/tVdZkS7c'
+              '2P27EAZywkvYsynO6a6xqcpvodpfd9tMz4p7TFVryTZDm5kgYRk1qujOAljPLmPlsr9YWQtrK152bML494qUolak7FW9D59LlLSh'
+              'KVFyTV9v22n2d02xdCbDNK+VMnVrjltyAcDCPaa4j0JLCuyJo7pRUOsg59wRboncbl0jrIrdrnSuXw/kFDOQLzfh/DpsbQns7i5u'
+              'vxPdc4AkNQFu738Z4AlU5KcL/O4L/ChhmF385gzy9u5mhH9Bmfb4S6Ev40j+QByKWWPY2HXo1+FykDbCyh7F8WjvaDQ5GO1P2PwJ'
+              'MedaxuYJXD2JbWJDd8Qtt1dHB6JLNncg3r7uuZZMWm10xdI2MFMVDFytjGjT6jR9XrJzozS5XvkUWXL9RZks+x2Q5wZV9UpTCAWI'
+              'PLw6hnvFfz/9gVZC7bx9sTUGOPdwe1Ub0RYoW55WZTW9iAry6Iu7KmMQFLRNDuivqn5Us1pHNrF3U0jDhbZNo/n11bMdo/kqHJCR'
+              '2G3/KRpf0WUf89U3t6dxGrBQi8NlvgHKSBEsjeGhjQdvP9z+tkXN/Ev+9HBxfn/5cP/u+vLh6vbyw8MtfQz9IXqa22T44f5kulWZ'
+              'bWoFSbFta+e5ufp7FyXLbb74rAVD2kIMQ59+ggIxxBHF0MmoQYroIuPj7JBVHGhzC2JGLWqonV7IvQ/oaqfL/Ty9M7IC6hFsqder'
+              '4+HhNeUBruLuQn2ZmFx41XLSvIgfoFTbp5sBh4Z+ebx9jGNWOHQaEMdQIwhDcIwLXUHUvJ0Mx/DmRCKdgFDOgDUfqmpM6RZQC0k/'
+              '4Z4cgsfuAr/z8IHTWSRqvWcSUMegMdpBo6MwOm5TrvccCGkDer4wKsxD5dNPP9o72t7AmF21w95RrzWV2s68NUQtZQXf1wgA+aKI'
+              '+fx6QwFWRgXU0QfEnlHegtykS5ViGZWqg2fFipaT++HRwbPZRwcts+nkz6dH9vEzThgoV+7rg9b5k2p7DVs4J9eit5YRXfM1BSJu'
+              'SjtNNYYYRuyi6XjHfPWcrEcvLiXHGmZNuGsEJl3n8LZRt3Xt8nin9VinW23cStzxDtXWhrJjtlPCtguM73Qm5DImJNdL03TVPRed'
+              'dFOjETEjKl3I19HjXHHBD3+Z5MnFYTyzgzjBR6bhXKSLkKhcyUNOEJoMKKGsBjVDrLagjTtDERoy1D/m8R+oWcWVA1q0MXblLSEy'
+              'WfkfOhqXJvX1ASL+SwkIoji3mT5yaTikagUN0lV5fS/PBrnfvhvW0oJ8jRRs6Yz753TWYs22E1vz6+buyjVlXLKS7311rcWEyiea'
+              'h7oxH5nbL7k05VfTkAlEW7yq+h1XaUHA298uPobmzoK7VRlwCKXLFP1awhCpvumdu/pALmuDzNUfy+xnzYstRlRssN3yLXgmTg1J'
+              'h9B17vbsYOtX+MZEyvXmqi3Em1PrQj1Xzm9R8gCdyOl+XlMuLNVKLFXpRffpE76CWrsKY1SayyUxNeg4SJVy2dofRvmFwiO3/A33'
+              '4Ex27e7C1XS+tSvrYorfqD8AO7h6d0vBTCErX0/ldQjP9tPq1XK+JSb9aKUT/rTe5CDPbgJfDNmzIUcbGR9KD3fNONflAkLVVL/m'
+              '+7N5hForqdsJZUEZdtgbjtFKaNYU2xuda3EDUDNnYvW9kLZGh0tNabyhv9HiyIGZOeXAt6Y2V3FAlwDBW1epe96G0yX9Dec7kKKe'
+              '0ogIdcu3lrqnyQgJ5bR20amVOffi7cd3VExdqoaNh2QvtnMHQPmGjqKt9MAljKbJVOvdmpsfpur4PRo5Grm7KWWafHO6t6OVeMfc'
+              'GpCODQIJiwuosGO84nMNsKEo4DV4oElbzzF0svVI12zQSLFK1OGmEMfBNWsHIxLO6nnZnltEpWxqVX+PJ2pVJYkq3UOfjHU4yvUL'
+              'XfCr1XM7XEqhCl2By+1m28Ira9WcwzE1BdABm+LcH/89uixzAFBvah2X7if9cCgHR4ybjiBVhfTnuCiOXFy5m4x8y5Nr/4MZAYqy'
+              'r1hoD/zti2l3NI9xSD2/pNaDtCMLdnRXvWMKEY5FKHdGj1FAL3BUqY6mom8u4xJxYEgAX4Fif500hlgCM2Kzm75VD9p9JbrmJl1k'
+              'fKPv6zcLGXQFJm1xmNz/0wHKiC5c2WCkukhTjwo0+kLqAADEYiwfE3cJSti4lIC6EMJa/k6HtHhACRs9qBjEQ1sb/TYc0oES35Cr'
+              '9SNchCT4hgqBQs2pU2O8Jbxpf5fA3YfacYEFJREOYUYUv1AcM/dycDboVyEbDaGO0kh3Ydq5xrGU9akugdSPG5dQ+GLgyqMCb/Et'
+              'R0R8iD1cdqDWCDMDQgQobceg3HSr6ghuZ/OuyvO2fcueF5EqtOtlfKldQKGcc/tSU/02gOkQGF5N9fXU5t0iYqq9XWTahqaSCSFu'
+              '3V6Kztq1RXOabwbYqjnv7yh1/f8KP+ztACcV7E31RtJVCtXoWplHVGoDbxWGaSJzp8HFEMr1krlxMBb/sKpnascN39QUPL0/h5SR'
+              'ApIu3zAi5aKuHLARkSIJTGV4TQj3QlovX1ln42Bj+9UI41Tp5SJXQX7pp9lmClTH6167XvNyd5MXRZGpk9Ho2Us+LS/32Nmd7TeF'
+              'Wl4OwwJtb4zhDSF6I6nD5FMtHbZuNJhw5Jw6zql4y9cwY3EDZIx8YQaLx30EP/RuFDXBUJp9e/PLAI8GKd4QpEemPL2CkHHPhky6'
+              'DHDLljrl0jZaohCdqGJq3zJAFIGbCzO6bOzpryMQZd/lo3vJdDXUdmRwBK5Iw8M8RpTK0RIreo2A0iq+RdzRIbHwuafzCP5w16E6'
+              'Jr8bZcTIvjaXugcLhcnp9bGN84BwMTf2RS1OU3DfnV6SPGE3k+m3uvhK/f/u9a07qQGMX+GrvcJl7BD3ejQI1K9Zcf9o4t49XDC8'
+              'bFoTvk/WTxpHdsFhkPnwhqOFtksWeJ1xXKXxqJDvjUi9a3dQqZVpwrXWW4d4H7K6c/hqtDdpLnBn3y9EEBZ75KHqLxcSM1DFq3GD'
+              'X5Yw2GjbMl5iHlW8EUZ+JuNrihEyX9PdniIVO0TSHnduvUX6d15TtW+hkqRG/IorpEOvrnf+H39CaDI='
           )),
-          'small': ('FM_IQ_Spectrum_Analyser_SmallBlocks_Manual_281126.html', (
-              'eNqtW9ly20iyfedX1JVjdKloEly0mCZlxZUty3aM1bYl2Z55UoBAgUQIm7GIojv87/dk1gKQAt2OmJnupshCoTIr9zxVc/o/Fx9f'
-              '3/770xuxLOPo7JQ+ReQmi5d7Mum/fbWHIen6Z6exLF3hLd28kOXLvaoM+hM8K8MykmeXV+L9Z3GTSa/Mq1icJ260LmQuvo6codhP'
-              'fLdYzsRN7EZRfx6l3n0hHmRehGliH165SeVGYjwZjcYnpwO17GlRrvGnM0/99V9BmpT9wI3DaD29kYtUii/ve+d56Ea9wk2KPuiF'
-              'wSx2H/ur0C+X0xeTYfaI3/kiTKbjo+xRuFWZzjLX98NkMR2KMT330ijNp8/G4/EsChPZX8pwsSynI+f4Z2c5+ks/HgWHwfNgNk9z'
-              'X+b9eVqWaTw9xJJFGoW+MM/12mbCSfaIRcZbiyiO+mWaTQ+Jg81FR/Winufj9UPz+uHh8fB58LNTuvNI/qXfwrPIzQo5NV/MhkdY'
-              'WgxnShSj4fAfeHHZK339YpPOfO5ZqRxjeAKmoJ4y9Nyo70bhIpmC2VkpH0v9M5JBSev9NXe9+0WeVok/fSYnUgaTnx0v9WXvfu5v'
-              'PAzG+OfEkiHqR/Xec9cPq4IEOmtq+XWagEW36MVpkhaZ68mfnSyXmwsfBSeBO3u6K//En8sGRRJ1im0FUbrqP07JFn52nCQtt9YL'
-              'gokcGsZoo9OjelE5nA+HQ7soJCVG49rKlNCxbBlmm7J5EZxIb9eqY88djr2/X5U80FjD8TEMNHEfRBrRUBUnxXT8s3M6UC5zOlBO'
-              'S55z1jldjv77Loo1TzPhQT/Fyz1ibe/sMozkVJySBYDe3fvPd4benaF3xyReMYU7tZSzyL3TAb8kum///CKuYQ6peJ3GmZsQA4fO'
-              'aHhwOs/PvmqONnhWi9if54mfy5W4XaZ5IsvSjrtFmcOM4jXE6FT39TjP/79Sz3fwcTrIzjqdU0gXAjyDFZYyKYvTwfzsNEWEjMKz'
-              'U1cscxm83Hu2Wrrl3tk3fIoQ/2KWC+HTlI1pRenmmHdDf6BjO6uzOQ3hNUz2zm6XUhRwNEibR3qCVSLma/VlBxEPnOZpVOwxz/SN'
-              'diegG8htF0k/LLLIXeOla1gMeBMlqJvRHZSCNI/dEu/cVFmW5qX0ybgCqF+U60zuJCYfM0TpGOKkTYJYIcpUlPl6Bx1sokK0w2T1'
-              'pVim6Yb8NqdHoScTD9M/qC/1tAEpbkAahTOMRei/3HuqueUYTzMlfTeWQrlMlqeeLAqSjFuwcGob1S4C/VQl/gujUgR5GguYTUF2'
-              'LqB32FnuN95R3kXWBP/HeqAvsc66U5QyY4XxTwFtJnAesnfPTcQcTEkJUkVZ+SEETjNhHckC38NEtDiOI9643lLbzhLMuyKp4rnM'
-              'pY8oHZMaRLes8kSAxml49jWE4+znbp4jEizTlWA3pfVi5QDh2YEjPibRWpSrVGShhGCEm0shsarvg5FPazhSMmUxqTgQxOF37d2d'
-              'OPWrSPbEahmCLyhzpQTKhuMjk6cLZbIoMdSTBxcJnhTf43EaUoIFu6/WJchrft9/JvZIaJS6ZO6wExtdP3E/VrV25o+ZTP6joNUu'
-              'fQ5bzDVyVlGIU+TEs0sETvrr1N7xGjZdSLFOq9w4UY82CrUvJcRvBQShlOwyXeV+PbLSDA9yt8QrsPgSqghy+b2C8a97Ig0CvINp'
-              'KzcT7wefDxrcfPxngwWy+FWY+FB5CmFA9FUCZZJrksApcC5kUeqY5IjzinYaFkRBVEkZRsS+QMVwT4pRj9OENOLU/me18dtRjrXE'
-              '9Q4KzRz/Lc+eoTZc8rdXao7+ZfzYTyn66MF/yrWVmhocYJmOWss/G+Gnz98ocYkbaMCTojuHXR3YRxQVlS3m7krM2ebSQA1IDwkd'
-              'i0PE92GWmeBJqVfmymJzmUlESgHu6JFMfMcurfQjXgrfRWlttBXJZFEuzWgR/gBLKqiwtVlv0ixu7Ghs195yDtFVnlnv6xZ+X+j9'
-              'hAlUjYgAY3rURlUIGJm1vf/ln7C5mShQFUoO2/tZVBVxMhuJoKJQRw8ccSG9EBNJFqzFqRjrVDs6seQE0oCx3rQqa5EEsbbXO9rn'
-              'k/0d1uwvcxTMkWzqKeqXyC2CEhcVX/WqROmOvKRlSc2cnftaiwEbvHIX+0WVjWdGjlfpA+3rHCHGXUgz+iFdwNH1jz85wIqbMLmv'
-              'WbsUWbrCKGdi0fVfXd70xNAZCdiFWuugZnY/mRfZrIXTIzvlRnmNMlg7+iGFBkRaeCFagRLag83tx2FSFTPyZ21gDVkjUsDMGlPu'
-              '7pc/9kmGxQwtw7CFh2P79lUVocqN1vVA+IgKXMQospW/eEvEtYRSICcxCHQo3v34jY2eNLa0Ep9QYAo4KItOG2ltxq+RARMZkZXS'
-              'BHI5X1ugokmcXH36FwdJ0XXnMDd0fkNxX2RFQ+oe+gEEM0qod/jeU6vQ56iFw+f2vc+V62PpCpH3QiK/1SHlioooD9VOmLA2jA2B'
-              'Fx1H7dwFoh808R1rsZmKgeiO97MQhqe0AT4eQt5Sm9dP3NrtSQAssdHEOTaO98I5FvfvfhgWChDKrfm6m9bsv6rNDBKVlOejtFQW'
-              '/BvKm8xrt/tNOrdpCcMlwSg36aKaA2UUcL/jFtsOfFPNy9z1yl955CfeUoRCK0KEhreED9IYy2qZRrJVTTtZeLHbYNFuumVtrldo'
-              'QYBDUH7sfvjj+kCMlGaoKc3w3sxYrw6xCzk7mrCt1mxgxriFidGwaXsXUsYZaj6qa/Xol4SSI+8RAkqKOCzBIkI7ygakWDFHHdII'
-              'D6VbwSaPhxQgvDydoe54flz/+HJz3maLozqpfkqjNbEgxXk+D0ESRe21VFE/b8Rbrth4u/IRekN1SVtuRgr2iZcYRlCCb7D87uLQ'
-              'b6M/fhKhBOEI1hxUcbJhDV+pf5YcO9JkQGHAOAp176i+80bSVsS1xz6oN42XqmdU+Bi+8MHlC/UVX00tO91O5TCTjQKvke6pfHao'
-              'KENC7B6Y1N/TTxuJjX+bcaoFUbZShDdPOupJFhmaL5sUkDOTrl3N0BGLkBOemqhi4QYdG7G2xpWJbgw1lMa/Z5qhOGtlCKFU3mVu'
-              '7sZF11LpiSC+oye7GHzYloMO523D7ANb0lFMPn1BjTffcDRIYEraX7feLYWsnveLAnbDrm/rDC66cI6DRpS2uc6X3GFxptNz2ZQ4'
-              'G2+1Bya0blBB4CDx1ukkT13fA3QivuER+T+RFshmf8JB0tWcNklP1IO2JU0zAL9VflYzzt6lPa7LLRp3FKpN4eDctqCtpriOOtjK'
-              'IuoRnHOjQG9bp5nd7CLnXB/okmh8zDFY/UCJ57/iohhFuXpVVzYz9OaI38Jtvnt4TNNjCYsRBF+SzBJNrY0bbkJdwJFLadtAx3Ea'
-              'dQ53iejg0aPTwxnvEODEAj6CnWr5rUL0DmEriW+U2Poq0hgYEO0J4Jt6+6rhLRqJkOdzaOTO0DWNIhOiadCHWQ6dPWwvD9As9ziD'
-              '0nsq26kpLiqwwmjnCYzSaj8KdbQcflT96RLNZ8xPnJZga93y78At9svl4VljDxg8rGEgIyfd8SmRWLMC9sE23OZfBnyxHgQ3MaWw'
-              'm6EpzAvCk9xOAH+l04AMHfeyijPRqFFRGQDBR1d1LhJ2OHAU3kubKLUkEVV98AWZVAVEQviMsn6JugYZvnPx2raXMDGyYN3JfyAv'
-              'UxgO1oLFNquhuq3TvjYV7ARhwSsgIK1Q1JGFREa05xevDfJyePbNGIOV6aWRjnBRRRRAdbhjqzJlzCgPgWMA4AYU8pJwB26FHXHp'
-              'qi47pKymS0OFE/E2CoWioTdQo4uUsSVaFt4ka4ZuGdbwVMtgmVKAFgMdSj2EZSxpZwYGQSsfUDWnuppmw+GIL/BKhG1qoJUFNFZS'
-              'OBgptQOGqogYBoqyBp5W5nS8AsJK27UWa24pGKsSBu1oF+500GakUAb+XRkBFNRPG3OlHsSkBOpANORNj/Yj/3uVzuYozyiI7+f8'
-              'E3qtDdY2brpYLKaKNVPR6ERmdfoklYVtieyQmkDLiip/N8tjHdOgzC6dlIg/RE5ncq3V5ouN1zcaljKFgVqUHxbh5pmgMz42Ch2a'
-              'm2oPOTKp2N6GrRza1Y4P28j6YWBsU8Nain+dEfQuDFBHmU8cTuqFNvvs5xsUri9uFBzUNcwmAKh7gg7OUjqYO2julAHSRigxQM3Y'
-              'ObIhpYUmJsPmT4abe4NNcXUrVGoqqnkfBXEeImTP1NgqhAskKT6bizYK33PdacEqOX4geiJfZWnic9XfjCUwHI46tt81RQdn3mYw'
-              '7Yl6PLHFyIHTORcr6d6rfBsWa6teBTe7ilOBvgwz8pBx/TJdocYvxBIawh4pc5k4HhKKZv2G7LrACoDCIqZ8eVX763kj0W3lkbhu'
-              '+1Qk8WXf9GcW2NatoJqmwkuPEjs3TIzG2r6oWXr+/VmMPtf4RpgyxTbP1BJq0kYZQWAnXF1jmCxFV4dVivM2eeOEY6NnofOMTldD'
-              'er+JTzdgT5wr/Js4cw3qXZ9uELlYk+0Qzb7tk9SRAcovECQeAXGSOiFTfWgjfaROO0wRkoIwpcBVmt9zqMRksoyEKMArndYYd80Z'
-              'H5Kd11GOMOOtkFewAPmeAQFQHOBbQuDNxfUz0T0P8yKDFK5vP/QxgsDw7gJ/ewIfFcyli79Upojrm08D/OdX6QE/FOpcXPIPkhAC'
-              'zbfzr0I3RiDQISqqc3HgVqZZmgxGJ4Px0eBw3J9TeEY2XSgd6xEGK3pibJIcPPz68uRIdPcX5exIvH11wCZDXpvWhC5Z2yof1wqv'
-              'Ow/iTZnT7IkR1LNMo/UYGna9ZZXc9zpgz05ik2OD7OrtOc7di8nxkP737gcObxr7Nc2bnQPfubu+bMxoSylGpjYC6kUKP2/066MT'
-              'Fhh4Gx/Rt7oNeUOHd8rgLNskXiDfWgptRMPF1eUTiuEiDvrkJIbsH2LjER2660e/JE/zVPaIQsLM+ziFCOFpHB7aZPD28/W/trhZ'
-              'fM8f7y7Ob9/c3b6/enN3ef3m8901/Qw8Bwcj22x4wSFg81rNfBSyYRWkxTbStilQZzJNnEZv3mMrcIiEcAKPPuloxsEWhWN1tMGK'
-              'BY6ViSPaXIOZQYsZsnGFAZ+SwVY7XeksHC125M8rIHFb5vUCQOsVZUwDzdRJkVEYjl8tO83L6A5Gtb27OeKQ41WT7W1M2OCqhEoL'
-              'BKIuphzQaUvgokZUsh07Q2QIYpF2QFFOB2velMliKr6GZQtL73Bqglaou8TfPFB4B0qagycaKCbgMdzBo+UwnLQZ10euI5QDPV0Y'
-              'h0RO4dGnF45Otglot6spjE4OWouO7RpVhah7WYfvK9R/fBRsjhP5aIrOpXBSilYkzFsiN9lSbVjapJrBsxZFy8694OToydsnRy1v'
-              'j07aXg9HJzskoUN5jfUetb4/rsmrsIV9evfS314Gpw/qMUJ3rfx2nhoC0YLYxdNkx/vFU7Ye3KhSB4V6TaRrFCZdm/C2o27r2tVk'
-              'p/eYpFsTbmVussO0laPseNsaoR8+mPtRdM9sj24TvVedmQUWUIbiqtWKTtj5SkhXlacpelJ0negJUdkCz4q5NcY3Xc3aOozf7KBO'
-              'wGFJy1UBaux5yhSlSZ8gnHrSZonVVrQRQZzn3/D9AZ7Ptyy4xqZFN+bG7j1UJuv8Q1vjJr5EyPGZeSC5xVLfXSGaGhtiECWgup4m'
-              'AUtDFQbhNYrcX1wc4uq2Ulc5Xtfb2ezThT7f67biwgpxBHblKUhLopHDAVKa2NNDq68Nzpu3ONRtHajs8614++W9uCVgg9KXOVfa'
-              'Pimk6jOrGDnAxR5LidogUkVj7WvJ+uUp1OTwSRF1U3xjaOIqLE61jI1mT7UTWB6tblFpZII6SQOtmvXPfWiEyzSbc3WbwgRGY1pE'
-              'gV7bez8dQPK1mnbf12og4DYqf8pT/I43i2iCsdOW0MsojXKOASGpxhGsD35rWqQyZkfc0kWqasK9mvZ5vsfBZSx6EoRUfqbCKQao'
-              'WKCBug7hqe0AsnZF5aQUF5pdo/VOqHQtGChsgNX6qsy2axm3butzdqPrKMfZfQbkO+RDCzeHZP1eHS5oCvX9A9Urt0uN/djUCbZ4'
-              'UcMbeDq2RPirTw176zlCQw6RC3icGlgWBpRId+W24h9DI3UNaykzUgCvegKuttC8CItStb9snw3knOod6nspGG7cbNLLarTMwvkK'
-              '5McVtz5rjq2AhuhYFsikvbPEXTSUuHEWoi89tViLkjTjt/o2kKJvObUobV2OGgzXagW0qdclW6X7OXQq5BKX/EY77q+hPi8KGWPW'
-              '93ss4seoz1D8w5heUcW4eLxu3LTZVjxdo0a5Qv1wlw9CybgIOzmA1TySZrHNKg/TqjAIrdOWIG3Y2L63qc8N6E6uRS/2vTRb47bv'
-              'EHd9d93xtTdBl2WZFdPBYOvS797Z1gBdEDVvd+zbsYuckU5bbgZjgbbrwi40juvJHWYfoAMKDV9bMMWRc8IFU/FWJrgBEYlPiIyh'
-              'J/Rk8XCIy8zQJR3b4VDr/O2nD30M9VNcFKchDY3EUHJVSHX/c93rEJ6pBIVcEgY4C8DlLJT9ZOg44AC+DD8jkIcf04VRc5+7S8BX'
-              'lRAeou6EypLREFx0fAipjKAl4grZmFI6X0zsFOpuHGVLXOSAfEiDjW3yfVmtRkRdRlgZKYPB5GgjyrW9kGlvcS/ZYdetp6N6jk0N'
-              'F+rylvqhsnwbuEwXw+uiDHjHaEAG07jnl2NbOONARpRO6zH91o32Hbfmi7aL8i3X0tWmB3wNHxul/4dN5/8Br/Fi9g=='
+          'small': ('FM_IQ_Spectrum_Analyser_SmallBlocks_Manual_091226.html', (
+              'eNqtW9ly20iyfedX1LVjdKloEly0NE3KjJEty+0Yqy1Lsj3zpACBAokQtsYiiu7wv9+TWQtACux2xJ3psSQWClVZuZxcKnn2Pxef'
+              '3t795/qdWJVxND+jnyJyk+XrFzLpv3/zAkPS9ednsSxd4a3cvJDl6xdVGfQneFaGZSTnl1fiw2dxm0mvzKtYnCdutClkLr6OnJE4'
+              'SHy3WM3EbexGUX8Rpd5DIR5lXoRpYh9euUnlRmL4ajQen54N1LJnRbnBr84i9Td/BmlS9gM3DqPN9FYuUym+fOid56Eb9Qo3KfrY'
+              'LwxmsfvUX4d+uZq+mgyzJ3zOl2EyHR9nT8KtynSWub4fJsvpUIzpuZdGaT59OR6PZ1GYyP5KhstVOR05Jz86q9Gf+vEoOAp+DWaL'
+              'NPdl3l+kZZnG0yMsWaRR6AvzXK9tJpxmT1hkvLOIoqhfptn0iCjYXnRUL+p5Pl4/Mq8fHZ0Mfw1+dEp3Eck/9Vt4FrlZIafmD3Pg'
+              'EZYWw5lixWg4/AdeXPVKX7/Y3Gex8CxXTjA8AVEQTxl6btR3o3CZTEHsrJRPpf4YyaCk9f5cuN7DMk+rxJ++lBMpg8mPjpf6svew'
+              '8LceBmP8d2q3od2P67Pnrh9WBTF01pTy2zQBiW7Ri9MkLTLXkz86WS63Fz4OTgN39vxU/qm/kI0didUpjhVE6br/NCVd+NFxkrTc'
+              'WS8IJnJoCKODTo/rReVwMRwO7aLglBiNay1TTMeyZZht8+ZVcCq9fauOPXc49v5+VbJAow0nJ1DQxH0UaURDVZwU0/GPztlAmczZ'
+              'QBktWc68c7Ya/fdNFGueZcKDfIrXL4i0F/PLMJJTcUYagP3uP3y+N/vdm/3ueYs3vMO9WspZ5t7ZgF8S3fe/fxE3UIdUvE3jzE2I'
+              'gCNnNDw8W+Tzr5oipvnNu7tzS5tayX48T/xcrsXdKs0TWZZ23C3KHLoUb8BLp3qox3n+P0s938GPs0EGxvnhozkiqQoAbzHnjYs0'
+              'KNduLu0SflhgYhjL3DkbLOZiH7/DQrixW8oq72d56lee9OvFQAdNeJBZKTKZx24ikzLaiDARC3DYER9K4aWxLMQ6LFcCxCSpWFZu'
+              '7ialxGgaYImNeAgTn4iYiuZjUa7cUoSlWKc5xOuleQ7isHqam0eFyGVRRfhN1OQEhT0mamsd7FJIr8rDcuOAx5KAFZwTrueB8EKT'
+              'FYXuIowwRwT0DGT5OPhS0nZRWhREYE+s0rWEognPrQrp90SQp7GoCtgByHFoqS+FJKJB3yatcpGuExBWPDCXSSmuI+liSi6zNC95'
+              'H/AVEBkX9IIIwAtRpuLMFatcBlBVN4zKFICZlK5X/nNHJV7M9zw4G7hzddrCjWVD3CSwYkVkQUolngewAnijssQhSFCJn66FdL2V'
+              'KDFfuDyB3kozmUgfB4GWzTudzhnsmRQMuFdC7syhsxQ+OQrnlvyXa4jqxfyblmVYEGFnA5qyNa0o3RzzbukXCLGzOtvT4NDD5MWc'
+              'zwVoh33zSE8wCIjFRv2xZxPiVZ5GxQummf5ibQEawFL3bQnWZZG7wUs3wCiSNHHNjO7ZCToEq8E7t1VGgobVwLyYk+Umk3s3k0+w'
+              'I7A9KemQLBEoQ5lv9uyDQ1RQHkxWf0Cy6Rb/tqdHoScTD9M/qj/qaQMS3IAkCvgdi9B//eK55FZjPM3mVqsUaEB/PVmwDbgFM6dG'
+              'RQ3KkE9V4h9UWZkM1KYgZBWQOxAp9xvvKDxnVCpSZepkc5tOUcqMBcYfgQhJAkQghPVcQhyYucRWRVn5IRhOM6EdyRJ/Q9dboNoR'
+              '70jPle6sQLwrkipeyFz6iAtiEoPollWeCOxxFs6/hkDpg9zNc/ge2JBgx0DrxcoAwvmhIz4lAKlynYoslGAMY5PEqr4PQq43wJ5k'
+              'ymxSnieIwz+0P+nEQNhI9sR6FYIuMtPC2ihUzo3SpVJZ2Kt68ugipCTBK+CjIcVYkPtmU2J7Te+Hz0QeMY2CJYb9rJb1M/NjUWtj'
+              '/gTD/3+5yXbus6NkqhElFcBhRGHzS7hq+u3U1vEWOg3EZDjVRtSjg0LsKwn2WwZZEOsq8+uRlmZ4kMOB9QQ0voQoglz+UUH5Nz14'
+              'hgDvYNrazcSHwefDBjWf/tUggTReIyOhIFhfAQrZNInhhLxLWZQakxxxXtFJCTODQFRJGUYM7ohRH0gw6nGakESc2v6sNH4a5VhK'
+              'HGEjtcnxbzV/iWxkxX+9UXP0J2PHfkroowf/JTeWa2pwgGU6ai1/PsJHn/+iUEncQgKeFN0F9OrQPiJUVLqYu2uxYJ2Dy+UBCa9N'
+              'kAkWP4RZZsCTgj2ZK42FI5QuefCSH8mEPIxeWslHvIYrRjJnpBXJZIloQo8W4XeQpECFtc1akyZx60Rju/aOcYiussz6XHew+0Kf'
+              'J0wgaiAClOlJK1XBcYLRvf/lj9C5mSiQh0iG7YMsqoo4mY1EUBHU0QNHXEgvxETiBUtxKsY6KBud2u0onDLam1ZlzZIg1vp6T+d8'
+              'dr6jmvxVjhQtkk05RX126eS4KNyvV6Wd7slKWpbUxNm5bzUbcMArd3lQVNl4Zvh4lT7Suc4BMRQ66dGP6RKGrj/8zgArbsPkoSbt'
+              'UmQIrHLliUXXf3N52xNDRM3QC7XWYU3sQbIoslkLpcd2yq2yGqWwdvRjCgmItPBCJJ8lRXkIteMwqYoZ2bNWsAavgRRQs8aU+4fV'
+              '9wPiYTFDkjpsoeHEvn2FwDTMok09ED4h5xMx0jplL94KuJaQC2QnBoYOxW/ff+Kgp40jrcU14n0BA2XWaSWt1fgtPGAiI9JSmkAm'
+              '52sNVHsSJVfX/2aQFF13AXVDrWEoHoqsaHDdQwYKMCOHeo+/e2oV+jlqofBX+97nyvWxdAXkvZDwbzWkXHFUimgnTFgaRodAi8ZR'
+              'O3cJ9IMk/sBarKZiILrjgyyE4ilpgI7HkI/UZvUTtzZ7YgBzbDRxTozhvXJOxMNv3w0JBTbKrfq629rsv6nVDByV5OejtFQa/BPC'
+              'myxqs/vJfe7SEopLjFFm0kU0h50RwP2MWewa8G21KHOkDH9lkdd8pAiBVgSEhrWEj9Ioy3qVRrJVTHtJeLVfYVHgcMtaXa+QwyBB'
+              'I//Y/fjLzaEYKclQGSTDezOjvRpil3J2PGFdrcnAjHELEaNhU/cupIwzxHwU1+rRLwk5Rz4jGJQUcViCREA7wga4WLFAHNKAh9Kt'
+              'oJMnQwIIL09niDt+Pak/fLk9b9PFUe1Ur9NoQyRIcZ4vQmyJoPZGKtTPG3jLERsfVz65nALTkZtIwTbxGsMAJdgG8+8+Dv22/cfP'
+              'EEpQ5cqqgwpOtrThK1VsVLqfJgOCAWMoVC9C9J03nLbaXFvso3rTWKl6RoGPoQs/OHyhvOKriWWnu64carIV4DXcPYXPDgVlcIjd'
+              'Q+P6e/ppw7HxZzNOsSDCVkJ486SjnmSR2fN1cwf4zKRrVzP7iGXIDk9NVFi4tY9FrJ1xpaJbQw2h8eeZJijOWgkClMr7DDWOuOja'
+              'XVCQiO/pyT4CH3f5oOG8bZhtYIc7isjnL6jx5hsqv6hD2r9OvVsCWT3vLwLYLb2+qz246MI4DhsobX2dLznDYk+n57IqsTfeSQ8M'
+              'tG7tAuAg9tbuJE9d30PtRXzDI7J/2ppqRr/DQNL1gg5JT9SDtiVNMgC7VXZWE87WpS2uyykaZxQqTWFwblvQRlMcRx3ueBH1SNd+'
+              'bIDetk7Tu9lFzjk+0CHR+IQxWH1AiOe/UcUzhDT8qo5sZsjNgd/Cbb57dELTYwmNEVQwJ54lerc2ajgJdVHVXEmbBjqO04hzOEtE'
+              'Bo8cnR7O+IQoTixhI1QoVPzjSmTYusU3cmx9hTSmEKrqdPXxVcJbNBwhz2do5MzQNYkib0TTIA+zHDJ76F4eIFnusQel95S3U1Nc'
+              'RGCFkc6zMkqr/qg6t6Xwk8pPV0g+Y37itICtNcu/K26xXa6O5o0zYPCoLgMZPumMT7HEqhVqH6zDbfZlii/WgmAmJhR2MySFeUH1'
+              'JLcTwF7p/ilDxr2q4kw0YlREBrgzQlZ1LhI2OFAUPkjrKDUngaq+KmJWBVhC9Rml/RJxDTx85+KtTS+hYqTBOpP/SFamajhYCxrb'
+              'jIbqtE7b2lSwEVDRHCsAkNYI6khDIsPa84u3pvJyNP9mlMHy9NJwB9XpHFXnnirCVplSZoSHqGPgSgWlkNdUd+BU2BGXrsqyQ/Jq'
+              'OjRUdSI+RqGqaFSK59FlyrUlWhbWJGuC7ris4amUwRKlClpc6FDioVrGik5myiBI5QOK5lRW00w4HKEL4pRAKw1orKTqYCTUDgiq'
+              'IiIYVZQN6mllThd62FhJu5ZiTS2BsQphkI52YU6HbUoKYeD/a8OAgvJpo66UgxiXQBmIvhyhRweR/0eVzhYIzwjED3L+CLnWCmsT'
+              'Nx0sFlNFmolotCOzMn3mysI2R3ZESaAlRYW/2+GxxjQIs0t3c+IXdfXRGm2+2np9K2Ep06S+D4K+4q48E3SrzEqhobkp9pCRSWF7'
+              'W23lyK52ctS2rR8GRjd1WUvRrz2CPoUp1JHnE0eTeqHtPPvXrR1uLm5VOahriE1QoO4JuqpN6Sr4sHlSLpA2oMQUasbOsYWUlj0x'
+              'GTp/Otw+G3SKo1uhXFNRLfoIiPMQkD1TY+sQJpCk+NlctBH4nutMC1rJ+MF3XUWWJj5H/U0sgeIw6th81wQd7HmbYNoT9Xhig5FD'
+              'p3Mu1tJ9UP42LDZWvKrc7CpKBfIyzMDVFSNXivs+ELOChHBG8lwGx0Oqolm7Ib0usAJKYRHvfHlV2+t5w9Ht+JG4TvsUkviyb/Iz'
+              'W9jWqaCapuClR46dEyauxtq8qBl6/v1djL7X+EY1ZcI2z8QSatJWGEHFTrp5VDVM5qKrYZVw3jpv3HBs5Sx0n9Hp6pLeT9anG2VP'
+              '3Cv8hyhzTdW7vt2g7WK9bWf7Nk9dGSD8woZEI0qcfFVZmEsb3OfhrtcME0ISCJMLpFtXhsrmfWHO938tGHfDHh+cXdQoRzXjHcgr'
+              'mIHc2UIFKAb4Fgi8vbh5KbrnYV5k4MLN3cc+RgAMv13gd0/gRwV16eI3hSni5vZ6gH9+lR7yQ6E6MSR/IA4BaL6dfxU6McIGHdpF'
+              'ZS4OzMokS5PB6HQwPh4cjfsLgmd406WSsR7hYkVPjI2Tg4XfXJ4ei+7Bspwdi/dvDlllyGrTeqNLlrbyx7XA68yDaFPqNHumBPUs'
+              'k2g9hYZcb1UlD70OyLOTWOVYIbv6eI5z/2pyMqT//fYdlzeN85rkzc6B7dzfXDZmtLkUw1OLgHqRws8b+frolBkG2sbH9Fedhryj'
+              'yzulcJZsYi8q35oLbZuGy6vLZzuGyzjok5GYbX8RW4+ozUM/+svtaZ7yHmgAQM28j1uIEJbG8NDGg/efb/69Q83yj/zp/uL87t39'
+              '3Yerd/eXN+8+39/Qx8BzcDGyS4YXHKFsXouZr0K2tIKk2La1TQrUnUyzTqMP77EWOLSFcAKPftLVjIMjCsfKaIsUWzhWKg60uQEx'
+              'gxY1ZOUKA74lg652utJZOprt8J9XqMTtqNcrFFqvyGOa0kztFLkKw/jVctK8jO6hVLunWwCHHK+a7B5jwgpXJRRaAIi6mHJIty2B'
+              'ixhR8XbsDOEhiEQ6AaGcBms+lPFiCl/DsoWk33BrglSou8LvPFD1DoQ0h88kUExAY7iHRkthOGlTrk8cRygDer4wLomcwqOfXjg6'
+              '3d1Am129w+j0sDXo2I1RFUQ9yBq+rxD/8VWwuU7kqym6l8JNKVKRMG9BbtKlWrG0SjXBs2ZFy8m94PT42dunxy1vj07bXg9Hp3s4'
+              'oaG8rvUet74/rrdXsIVzeg/S310Gtw/qMaC7Fn47TQ2GaEbso2my5/3iOVmPblSpi0K9Jtw1ApOudXi7qNu6djXZaz3G6dYbtxI3'
+              '2aPaylD2vG2VsK1d7YPKzGxhAWEour/WdMPOLSFdFZ6myEmRdSInRGSLelbMqTH+0tGsjcP4zQ7iBFyWtLQKUGLPU6YITfpUwqkn'
+              'bYdYbUEbbYj7/FvuH+D53GXBMTYtujU3dh8gMln7HzoaJ/ElIMdn4lHJLVa6d6XkVjUOmbmIElBcT5NQS7NdWCbI/YvGIY5uK9XK'
+              '8bY+znaeLvT9Xre1LqwqjqhdeaqkJZHI4QIpTeztoZXXFuXNLg7VrQORfb4T7798EHdU2CD3Ze6Vdm8KKfrMKq4cFFLanSgNIlE0'
+              '1r6RLF+eQkkO3xRx3x91DE1cVYtTKWMj2VPpBJZHqltUujJBmaQprZr1z31IhMM063N1msIbjMa0iCp67Z79bADO12La36/VqIBb'
+              'VL5WnYHbQTSVsdMW6OUqjTKOAVVSjSFYG/zW1EilzOgQpEaqasK5mrZ57uPgMBY5CSCVnyk4xQAFCzRQxyE8tb2ArE1RGSnhQjNr'
+              'tNYJkW4EFwobxWrdKrNrWu1diyrP2V9dRzjO5jMg2yEbWro5OOv3arigKZT3D1Su3M41tmMTJ9jgRQ1v1dNxJKq/+pSwt94jNPgQ'
+              'uSiPUwLLzIAQqVduB/+4NFLHsHZn3RX7vLjasudFWJQq/WX9bFTOKd6hvJfAcKuzSS+rq2W2nK+K/Ghx67PkWAtoSDUK1z1LnEVD'
+              'iFt3IbrpqUVbFKe5fqu7gdT+llJbpa3DUVPDtVLB3pTrkq5Sfw7dCrlEJb/RXvfXpT4vCrnGrPt7bMWPqz5D8Q+jekUVo9V90+i0'
+              '2RU8Ne4jXKF8uMsXoaRcVDs5hNY8kWRxTDQkp1VhKrROm4O0sLHbt6nvDaiN2VYvDrw028xQFkdj+b6GctsJuirLrJgOBs/aiVva'
+              'iM3bnd2e5JY2dCzQ1puOXmTqfe4w+Sg6INDwtQYTjpxTXTAV79FfnENxroGMoSf0ZPF45Ay5C9vlhoHz99cf+xjqp/hqAg3p0kgM'
+              'IaMpW/V/bnodqmcqRsGXhAHuAtCchbCfFB0XHKgvw86oyMOPqWHUfIOgS4WvKuE2bi6IyZKrIWh0fAwpjKAl4gremFw6NyZ2CtUb'
+              'R94SjRzgD0mwcUzul9Vi5L7sXKpKGRQmp0b1jS6sZBQEXZuWcC4rSelTu9aU459M9Y+v0c4u/3uN4rfawfKXBRrN4toOcfuiQKB5'
+              'q6TaR+23HFYML5vWu1w9xzqyC9Vqpj6omKStFI4vTtQ9G2NUZ0YDUu9GV2IOIeBGhljSZtn0zQs7e/hqMBpvL3BrvsmA+/jIJQ/V'
+              '/BoDMQMZZIMb3MKrsdGUBN1ED9W8EVp++vZwW4yQ+ZpuYLijsFUkTmt7xM53V/Z8X6No+0rM1pdmzBdiSHwD/sINREbfpev8H9XA'
+              'w24='
           )),
-          'standalone': ('FM_IQ_Spectrum_Analyser_Standalone_Manual_281126.html', (
-              'eNqtW21z2za2/q5fgevOZqVZvVmyXVdyNNeJ4yR368ax3ab95IFIUOKYbyFI22on//0+5wAgKZlqd3e2nVoSCB4cnNfnHKBn/3Px'
-              '6e3db9fvxLqIo8UZ/RWRTFavD1QyeP/mAENK+ouzWBVSeGuZa1W8PiiLYHCKZ0VYRGpxeSU+fha3mfKKvIzFeSKjjVa5+OVwOBav'
-              'El/q9VzcFhLfojRR4lHlOkyT6tGVTEoZicnp4eHk5GxkiJ7pYoOPzjL1N38EaVIMAhmH0WZ2q1apEj9/7J/noYz6WiZ6gNXCYB7L'
-              '58FT6Bfr2Q+n4+wZv/NVmMwmR9mzkGWRzjPp+2Gymo3FhJ57aZTms+8mk8k8ChM1WKtwtS5mh8Pjb5314R/28WEwDb4P5ss091U+'
-              'WKZFkcazKUjqNAp94Z5b2m7CSfYMIpMdIoajQZFmsylxsE30sCbqeT5en7rXp9Pj8ffBt04hl5H6w76FZ5HMtJq5L27DhyAtxnMj'
-              'isPx+G94cd0vfPtic53l0qukcozhUzAF9RShJ6OBjMJVMgOz80I9F/ZnpIKC6P2xlN7DKk/LxJ99p06VCk6/dbzUV/2Hpb/1MJjg'
-              '35NqGVr9qN57Lv2w1CTQeVPLb9MELErdj9Mk1Zn01LdOlqttwkfBSSDnL3fln/hL1ViRRJ1iW0GUPg2eZ2QL3zrDJC126AXBqRo7'
-              'xmijs6OaqBovx+NxRRSSEoeT2sqM0EG2CLNt2fwQnChvH9WJJ8cT76+pkv85azg+hoEm8lGkEQ2VcaJnk2+ds5FxmbORcVnynEXn'
-              'bH3433ZQUDzLhAft6NcHxNjB4jKM1Eyckf6x2v3Hz/dutXu32n29wL2hNMw2ZyN+pVopLxMtnsJinZaFeP/Tz+IG5pGeLfPFL5an'
-              'LZ4NnerneeLn6kncrdM8UUVRjUtd5DCjeAMxDsuHepzn/29h5w/x52yULTqdM0gXAlzACguVFPpstFycpYiPUbg4k2Kdq+D1wXdP'
-              'a1kcLL7grwgL4acK8yTET5O2JoaJLmQUHSw+mi/QdDWzsz0Vz3MQvaWP5rSdlcPET58OFndrJcz3PRP9UGeR3OiDxQ1sAgRFgVfc'
-              '6D4mijJRB4u36zTV9IoU4KqA8PcsAl0dLM5LKKov1HOW5gVJVsjcW4ePat8iQZrHsgBnt2VG7yifjDSAIYlik+2VJTRZIghi7+aL'
-              'Bpd/Iqko9FTiYfqP5ks9bUT6HJGi4SMTEfqvD9oUup7gebY4F1pFAWJuUkjkCl9cb2A2icjydJXLGGLFS/jhKa2Vxv6FcbpceXB8'
-              'liJEkkVpoUFbC23dYyg+FiJRytciTaKNI0su0EnKONvwexAUvRqFS9FN0toxevx6SSuqZ+kVIED61TJWjhlamnwMTsDPqnedl+uh'
-              'DQghONMdnwIAOKC5T+sU2mCVYHcpxCdyiQc5bRd7hw1BEmGCXSI8FGGs+ohrJDvQ+lqG3oNQjyohcnD7VS0MPWQ/c3Jv8Q/R/cJ2'
-              'rXtWBdb7PgZik5ZCRljS34i1fCSesB1oxpcizcVVmISwrZUSXQjGF/jeEFhfIOyvaQEj9LBe0UWFVSqKVPypSw5rg/5E8ngKtXKk'
-              'nAqnIsjTWGT8awiGRLcgiZyFi3Pfd+PqWdFq1+d3H85G4QL8gV4C2yPbHngw34eOCatWNvd7wutwKQsbTdkoLDdatFoR2ZfIwmxY'
-              '+wJZ+adE/Bgm5fMolt6nWxfQMa/anKFWU3IBvEsL2Om8s+mgeHAPU0tWhIG4eyDjiEO2zN62HbyQdFPzFw2R2JVuyuRfEIfowgKQ'
-              'WLbYE/9BluoNOxBsALvUTsmwfVJdv2GD/doCp+Y7D0/JNrGK+dEwIIrhLoqYWC7STCWaVcbGQK6IZPQJo5SIEL7BHwJKling8Rlg'
-              'OQK1Ir/IXQht0H+7VhCYpcG+DAhP4tVNYl0TjvsUO7KI/RzOjJBZ5IgAufpaInpu+sKXqAPSIAANzH2Smfg4+twzwS1HuBGf/rln'
-              'b0ZuHJ6AI2WkYerIM5rMn0cpR6+UBl1plGFmm/AD+vgCcyYjpGFAYb1jvb8hMHiIS6CdihVSDzIXv23DmZfGMREisN8ndfi5pLhc'
-              '5R0Ed8MLWY+TI+MBlyBa8i7b6Hq6eFMCxCeUMaYYYKSOAinHf2v7DKXNmn9uZxgaHGFix8z2WdGVIodgAWM0/tboWVIEQwy2/NHD'
-              'rdcvmzrefh+FnRL/vqZJVk7XNkAZZVuvaePCPqoWv1EDBnckXunyDYchVk2Z5+CgZruF4jXSDeo4Sl0joNU0Mz+qFei5oe+rOPXL'
-              'SBKmMC+kQWNhjGq4PXJf2zLvLILh976c/9KU4EVFWDuP4hzJnmSgSwqjOzwZLKFeKl3E0al4+PA7E2pZ7Jbzl9JlBExgAVNzQXqu'
-              'DWywGmFkxbxRYoN+yJoJAoiuVkosFWqcXttSFsSPxPkSgK1a4W5N4ZifzSvgb7yEAVODFP6wVbO5X9fwoo4nLaZ/ax5Wtn+lZFL9'
-              '3mLwriTkYQyuC5n1ailwwCDZ1ppFyFX4JC+3Trtrwq3yNqEHskNtVtM38NYOi6VFUYgl/TosQb+5rmuKjNIQYSVavTSfYdHqj1ew'
-              'BL/2hDd5Kn0PNYn4gkfd74/JQHrkYz/JPE+fliR9emIetJG8UAMVZ2sJH6rIHqMsikMvT+dadH/+5+hdmSOPAFBggcaD23NeCnJu'
-              '5fXyDuH595rZSydNslLUmiQn5003lxWMhfHV0US88sPH0Fdz4ciJDPFqGSa9PWvC9mF6cqVqnXxAHoRZbogGbF9nBPgYTjLIBfhf'
-              'rXdAKhIH9O8oiW6c4udroeOUAyaIwDdUvkei0JFBbCP2rK6u7e/LOvQAl4BK3NbZ1+E4zUhDb9Gzq+tfG15qID/nLzwH+KvDGAG+'
-              'oRiDxe197HO5O6Q862MZVacN+VMA6lM4+gJW8gBJshq5pj2LR834vBqFfRGfL97nMu7l8I3ioNil7Ms76tGjDoO+JSo4JNZ8w1Gw'
-              'KwV1i2Au9AYKlHfQx4ZfAlo3YbMBRIs0jZYyn4l1StUDNU5GENSTzP0+JA4H/D1N4z4LUFOwBInrn96Pri8uR7e/vN/Jz39V7rpc'
-              'vSU5K1DK6ZU5WzUbnTRqOO7ptEcb8U7CSJaVc0PCtmx2SI14l50A1kIdwAwmswaaFpLiMTqSY04U6NopVGQi4VgAjsIHVRV3oQEy'
-              'cej7xv5Kjbhtqz6wqRAO87/rzsXbCqMBLFABz3FvKH6EAxGIyqlcEf6brSAalNAuoh5Id/03l7e9GYwTc7AOUUCMeyINEA5zoj2/'
-              'eOsg/LRpe1amdfSQiD+aIB+MUJQZv5zBTYE80NQCcH1NkVYlq2I9FJesuz5YJIIqpzxkLMCGb662AefMKAo2dAGeiCzcXNUMUUbx'
-              'qWudJKpm6lPiymSrHioouZAseH6BNoYMCmW82b5Nu8bQUPxMlV5B4rIW0KA04x+k1A4YKiNiGJhmE6NJllNLFQsbbddarLmlPAEc'
-              'ECKMPosuvLPXZqRcpYsnJwC0DcoqKoFCFZAQbFyqokevIv9rmc6XUivKL69y/gm91gbrxFHkaKnHaFLMDGsuAtmEXun0BZwN28Ds'
-              'dCxg1Y6VQ85pVWC9IoRkCwQos0vdUfEPkVMfvtcSpQ9/2Hr9FhpRIBBScCkoGVedPViEzDOG+mwUIgbu0FtqJ0km+EU0WtaaTCtq'
-              'x9O2Zf0wcLZp7NLyj2SblHpud+GgtU9VyPS0JrS12PH3WyvcXNwatNd1zCaSwiNXmRRee82dxhSVG6HkVRaVOk7mk+FRFVJa1sRk'
-              '2PzJeHtvsCnyUdgVFxm6XA48hKIQyHBuxrjZkaSh3iJaJSrqlUUUZsgqOX4gegI8ZCnXf+lWLKEyi6KOrx5Ds1GLhzhbNoNpX9Tj'
-              'SYWTUJKfiyclHwjTEE+bSr0UEihwMacCrX/qAoQMWIuU8osWa2gIe6RE6OJ4iJ3XfiO5k5VQwRTxypdXtb/upspGHmHkb/K/iSR+'
-              'DdhcXW99wYF5Di8Eag2QojBka4cqx013czlGaMEUnRmR8SObIOqM1URKDFrc5ox4AhtpV2hqcqhbKcPgCgdK282Z/U1h2yK9Q7+M'
-              '1LpBSwKgwDRqKPtZ92B4YBlsQkcYjuhyJUipfoSkj2IzLLw1+UwQkAeZwpfRGcGNbRAPiNIh6IWmsSvKGqUEr1q3JwjiuMp0udje'
-              '4V/1se0+CVM1MBzIcwPW9iv/LtInbIBxAqEOQjTctIXX5hBFGhQwPgVgBDq7tSZTq7vILRDEcsxctBWPTMEDVqYS1TS8XkXFnFT/'
-              'alXM713pfX9xcXX122+uRWbVEqQRDqk4IRqZU3rmjjcdTnWMaTHLKH+KEmG1CzDWm0Of/R3ca9Rr6lW2zYEkI9PAPgQBum9vf+mZ'
-              '1KQNehTdu1/vMETBzFWUovt/t59+6s07zmeqAt4s0oXMIElyObt/8lfkRXhQwRAHaQx9e+aCWkNLJR5UZhoaSBDGwihJ7ADJvz6c'
-              'sMbwhZohtbxcx6loNL6ocDFNfzqXg3g5gsXNplaY7G3QdVxl9e+3bSAZ1xLzuAnIUjBNICwX22U7tOagErltCC5VQOUTKjDTLodc'
-              'nWH6dGLghgmGENIhnPmU5g+MRzCZ4ktizgb8YSuQuGGbVlRvV1CCelc7uEKzAPkAH/s3KKoFZ9xe3Hwnuueo0TNI4ebuxwFGEDs+'
-              'XOCzL/CnhBN28UleKW5ur0f4zy/pSACDwhw4K/5BEorYuLhyN0ikQ6sYjxoidznPOR0dnowmR6PphHs+BFlXRsd2BJmH1DZxSFKT'
-              't5wciS7545F4/6bHJkOpMa0XumRt27Knrqw5BJKpEG/GnOYvjKCeZdiV5XPo2PXWZfLA8bKaxCbHBtm12xsO7384PR7TPx9+R5u8'
-              'sd++2JmDBHV/c9mY0YbbnEwrmGGJaD8Pv1Ztets2A2+TI/pWF+BcQxqDq9gm8W4KZaXQ3uu5unyxYriKgwE5iVv2H2LrEZ1n20d/'
-              'ujzNMxAtCgtcWBmoBJ6TmPDQJoP3n29+3eFm9TV/vr84v3t3f/fx6t395c27z/c39DPwhrl82mXDC6aTeUPNZBzbVkFabFu6OvPj'
-              '3vBtmDzsysVjKxjSEmIYePQXHIghtiiGlY62WBFdE2ifjYkj2tyAmVGLGbJx4eyHUjBstdNVw9XQih0g9Upnese8fjgdHl8RLDUm'
-              '1W8gT5XY0ixu2WleRPcwqt3dofWEvZWnu9s4ZYNDWxqIgjpGmIJtXKhAIqca2U6GY8AwYpF2QFHOBmvelENTJr6GRQtLHwAAAHe6'
-              'a3zmwT1XV6gbei80oE/BY7iHx4rD8LTNuPgU0vadXxI+PBFD7dFfLzw82V3Aul29wuFJrxXZ7xaCJkQ9qE17c5fOPTYEQ6j5h5MD'
-              '1Pth3hK5yZZqw7Im1QyetShadu4FJ0cv3j45anmbdv7y9dANv5CEDeV1h/Wo9f1JvbwJW9in96D8XTKiax8TZqleaeepIRAriH08'
-              'ne55X79k61FGpWKsYWkiXQOYdKuEtxt1W2mXp3u9xyXdeuFW5k73mLZxlD1vV0aI1rK7ekQXuA4ICH807Y+qokCt94AeCTXuTU/S'
-              '1IB0wQKtHTReUD6iVoq5/0RQ0PX/rWvzmx3gBE/16hRZISTqnvGUGaDJgA5rtw8qa4jVBtqEaQPf8nkaz//MjWAqZIno1txYPtDd'
-              'jjr/0Na4U2brIzD/tUQIIkjsMLLB31yBBFQ80yR0voHCILwGyN1/lYbB7Y6748AHv+NtdEZHMmnbESb12IzUR/isJFy31JtbNVIC'
-              'jkcVAAPjStsak6AsxPgIYBe+ys+Mn2KAstDW/Q4ztfXkx+nYaJ8MrlnzV2qnAlZwm7e2xDt7b2NXZ1XZ1AKgW89EWTPAeayXESmF'
-              'lLOSOSTr92s7pCnUtRmZTke71MxRi01AVVY0w9tNgCdJR3x0B6j9gKohh0jiBJHaDywMKHEJOL/jWNzYqsFRtTL3ebziXzqIuwh1'
-              'Yeqq7UNcc1uBr/jkdUO22XG3vU4rqznrH2cOT+mANcdWQEOwKIW+sm3N2fIMStw6ZGPPa7UWI2nuvsuisX59Fux67DXOcR34SitY'
-              'm4ooslXqUFBXQhKX/Eb7aaFt1KJ7wicERte66tdyz24s/uZMT7ujl+o4d1fxdPEVeZAKrS63eci4qPOFWhtdDlKYzso8TEvt+uvD'
-              'tshbhY3dK3W26KdblFVZ/MpLsw3uZ45xO3PfrczqhtW6KDI9G412rmkeLHYG6OaVe7tTvR1LtM7SWctdThBou+BJ17dwobTD7FMv'
-              'Ab5uLZjiyDl1dXHHTiU4R8RtLkTG0BN2snic4vopdElHfjgkPH9//eMAQ4MUV3tpyNbcMZRcUvtEF6W/6Xe42WAuYaXoG+Mkp5gT'
-              'niRDx/EUTgfgZ9Q94MchmHJH8e7yEhKl5HamKrjMxl2lx5DyE5GIS4R5yhV8CaiD2J97yl77e4R8SIONbfL9QHe+T92TXJk+Jwwm'
-              'Bz4tNlVjrLp3u2aH3WzlBpca7JwqNVxAEtUPc+uk7WiArvLW2R6F9OGIDKY+e+YDd5xQKanbD0V3byHvuees66vNLdeHzVZHfF0a'
-              '26P/D6Lz/wdTpIs='
+          'standalone': ('FM_IQ_Spectrum_Analyser_Standalone_Manual_091226.html', (
+              'eNqtW21z2za2/q5fgevOZqVZvVmyXUdyNOvEcZK7deNYbrP95IFIUOKYIhmCtKx28t/vcw4AkpKp7e6dbSe2RIAHB+f1OQfwxf9c'
+              'fX53/9vte7HK19Hsgn6KSMbLN0cq7n14e4RHSvqzi7XKpfBWMtMqf3NU5EHvHGN5mEdqdn0jPn0R81R5eVasxWUso61Wmfj1uH8s'
+              'XsW+1KupmOcSn6IkVuJJZTpM4nLoRsaFjMTw9fFodHYxMEQvdL7Fr9Yi8bd/BEmc9wK5DqPtZK6WiRK/fOpeZqGMulrGuofVwmC6'
+              'ls+9Tejnq8nr82H6jO/ZMowno5P0WcgiT6ap9P0wXk6GYkTjXhIl2eSH0Wg0jcJY9VYqXK7yyXH/9HtrdfyHHT4OxsGPwXSRZL7K'
+              'eoskz5P1ZAySOolCX7hxS9tNOEufQWS0R8Rw1MuTdDImDnaJHldEPc/H62P3+nh8Ovwx+N7K5SJSf9i3MBbJVKuJ++A2fAzSYjg1'
+              'ojgeDv+CF1fd3Lcv1tdZLLxSKqd4fA6moJ489GTUk1G4jCdgdpqr59x+jVSQE70/FtJ7XGZJEfuTH9S5UsH595aX+Kr7uPB3BoMR'
+              '/j8rl6HVT6q9Z9IPC00Cnda1/C6JwaLU3XUSJzqVnvreSjO1S/gkOAvk9OWu/DN/oWorkqgTbCuIkk3veUK28L3Vj5N8j14QnKuh'
+              'Y4w2OjmpiKrhYjgclkQhKXE8qqzMCB1k8zDdlc3r4Ex5h6iOPDkceX9OlfzPWcPpKQw0lk8iiehRsY71ZPS9dTEwLnMxMC5LnjNr'
+              'XayO/9sOCooXqfCgHf3miBg7ml2HkZqIC9I/Vnv49OXBrfbgVnuoFngwlPrp9mLAr5QrZUWsxSbMV0mRiw8//yLuYB7JxSKb/Wp5'
+              'Yp7fvr+/LN8xxMqvl7GfqY24XyVZrPK8fC51nsGW1lvIsl88Vs95/t9zO7+PHxeDFILzwye3STIVhLvFjBfWSZBvZKZKEn6oMTFc'
+              'q6x/MVjMxCF5h1rItcxVkfXSLPELT/kVMfBBEx5VmotUZWsZqziPtiKMxQIy7otPufCStTLyEWAmTsSykJmMc4WnSQASW/EYxj4x'
+              'MRH1YZGvZC7CXGyS7FGDTpaBOVBPMjekRaZ0EeE3cZNRKOwyUzt0sIpWXpGF+bYPGSsKrJCckJ4HxrVlKwrlIowwRwQ0BrZ8bHyp'
+              'aLko0ZoY7IpVslEwNeHJQiu/K4IsWYtCww/ATp9I/aIVMQ3+tkmRiWQTgzH9yFImo7iNlMSUTKVJlvM6kCtC5FrTCyKALESeiAsp'
+              'VpkKYKwyjPIEATPOpZf/fc8kjmYHBi4GcmZ2q+Va1dRNCtMrYgss5hg3kZykRN/AzDKTaygs9pMNCxMhQWU8eLkgG18UeCHGhmBt'
+              's1ardQG/JkND/Muhf5bURYLMHIWzchs/bKCyo9lXq1M/UZpYvBjQpJ2JYaxzGUVHs0/mA2RbzmztTsV4BqJz+lWftrcyb+VoRsIw'
+              'nw9MhJDSSG710ewO0Yh0Spt2Tw8xkRcxHO3dKknYDKQAVznc/sAikODR7LJAiOgK9WyNwIcBe6vwSR1aBDYJLwRn8yKld+CFcNcA'
+              'IUzk2/SgLGESBWwLezcfoPjkX0gqCj0Ve5j+k/lQTRuQPgekaETnkQj9N0dNCl2NMJ7OEG9UFPTYNIFSfHG7hcfFpXGx++KLp7RG'
+              'GJCxDT9wcKQcliJEkkYJvJO8XNuwxAElVspH6IgRCSxZCi6tuFinW34PgqJXo3Ah2nDsMiR3+PWCVlTPkkNJ7vzDMkNLU3RH5OWx'
+              '8l2XX3TfhkZ4UahbPqUecEBzN6sE2mCVYHcJxCcyiQGOVtg7bAiSQGjMFBJTDl/sIpKS7EDrWxF6jwKhJSZySDjLShi6b4K7lXuD'
+              'f4j2V7Zr3bEqsN73KeCYIiMs6W/FSj4RT9gONONLimw3YRzCthDm2hTQOPZVAusikOYrWsAIPaxWdHlkmexEqyaX7FcG/ZnksQkp'
+              'RBpSToVjE0lT/tYHQ6Kdk0Quwtml77vn6lnRareX9x8vBuEM/IFeDNsj2+55MN/HlknoVjYPBxJ7fyFzm8fZKCw3WjRaESevNEz7'
+              'lS+QlX+OxU9hXDwP1tL7PHdQAvPKzRlqFSUHHdq0gJ3OOxv38kc3mFiyIgzE/SMZxzpky+zs2sELSdc1f1UTiV3proj/DXGINiwA'
+              'kGaHPfH/wEedfguCpXSmnZJh+6S6bs0Gu5UFjs1nfjwm28Qq5kvNgO5fpqgkVbFmlbExkCsiGX3GUwY2PiquBAElTRUqwQkKQgRq'
+              'ZZKzDaE1+u9WCgKzNNiXUTySeHWdWNuE4y7FjjRiP4czI2TmgCFBpr4ViJ7bLhAEKtAkCEADczcyFZ8GXzomuAG5aPH5Hwf2ZuTG'
+              '4QkVjIw0TB15RpP581NK9kulGe+wMsxsE35AHx9gzmSE9BhFmN6z3t8QGDzEJdAGWELqQebit204A25bEyEqM7ukDj+TFJfLvIPg'
+              'bngh63FyhH1WCaIh77KNrsazt4whKGOM8YBrRJTmGf6t7BiK6hV/3c0w9HCAiS0z22dFl4rsgwU8o+fvjJ4lRTDEYMsfDe68fl3X'
+              '8e77aCko8Z9rmmTldG0DlFG29ZomLuxQufid6nFZQeKVLt9wGGLVFIDCcV6x3UDxFukGQJdS1wB1UpKaL+UKNG7o+2oNXB9JwhTm'
+              'BQsFrWH5hJ4J0DQt894iGH7v6+WvdQlelYS18yjOkexJBrokMLrjs94C6qWiWZyci8ePvzOhhsXmnL9KxM+Aqb4gjWsDG6xGGFkx'
+              'b5TYoB+yZoIAoq1RGSwUqutO01K2fBwYyFuucL+icMxj07LkNF7CgKlGCj/Yqtncbyt4UcWTBtOfm8HS9m+UjMvvOwzeF4Q8jMG1'
+              'IbNOJQUOGCTbSrMIuQq/ycut0+6bcKO8TeiB7Aoq0Bx9A2/tY7GwKAqxpFuFJeg301Uhm1IaIqxEqxfmN+qlJn+8gSX4lSe8zRLp'
+              'eyhuxFcMtX88JQPpkI/9LLMs2SxI+jRiBppIXqmeWqcrCR8qyZ4Oxat16GXJVIv2L/8YvC8y5BEACixQG5hf8lKQcyOv1/cIz79X'
+              'zF47aZKVostBcnLedHddwlgYXxVNxCuUUaGvpsKRo1JaLMK4c2BN2D5MD6VppZOPyINrqiVpGGpICfAxnGSQC/C/XO2B1C7XzI6S'
+              'aK8TfH0j9DrhgAki8A2VHZAodGQQ24A9q60r+/u6Cj3AJaASt3X2dThOPdIEiSkpb27/WfNSA/k5f2Ec4K8KYwT4+mIIFnf3ccjl'
+              '7pHyrI+lVJ3W5G9KeTz7ClayAEmyfHJLexZPmvF5+RT2RXy+eJ/LuJeP70xt36bsyzvq0FCLQd8CFRwSa7blKNiWgvqUthuAAuU9'
+              '9LHll4DWTdisAdE8SaKFzCZoQ1D1QC27AQSFXgxaESk54O9JsjYtEE3BEiRuf/4wuL26Hsx//bCXn/+s3HW5ekdyVqDcWHDmbNVs'
+              'dFKr4bib2BxtxHsJI1mUzg0J27LZITXiXbYCWAv1nlOYzApoWkhuQYyGQ04U6BcrVGQi5lgAjsJHVRZ3oQEy69D3jf0VGnHbVn1g'
+              'UyEcZn/Vrat3JUYDWKACnuNeX/wEB4pMbwm0/Lc7QTQooF1EPZBu+2+v550JjBNzqGEGCohxG9IA4TAn2surdw7Cj+u2Z2VaRQ+J'
+              '+KMJ8sEIRZGaxgzcFMgD7VQA1zcUaVW8zFd9cc2664JFIqgyykPGAmz45mqb2nD8FAUbtX+ILNxcVQxRRvHpvCSOVcXU59iVyVY9'
+              'VFByIZnz/BxtDBnktkFk36Zd41Ff2GYYxGUtoEZpwl9IqS0wVETEMDDNdo32bEbNfCxstF1pseKW8gRwQIgw+iza8M5Ok5FylS42'
+              'TgBoGxRlVAKFMiAh2LhURUOvIv9bkUwXaNRRfnmV8VfotTJYJ44cTUa9RpNiYlhzEcgm9FKnL+Bs2ARmx0MBq3asHHNOKwPrDSEk'
+              'WyBAmW3qy4u/mbZnpyFKH7/eeX0OjSgQCCm45JSMy3YyLEJmKUN9NgqxBu7QO2onScb4RjQa1hqNS2qn46Zl/TBwtmns0vKPZBsX'
+              'emp34aC1T1XI+LwitLPY6Y87K9xdzQ3aaztmY0nhkatMCq+d+k7XFJVroeRVGhV6HU9H/ZMypDSsicmw+bPh7t5gU+SjsCsuMnSx'
+              '6HkIRSGQ4dQ842ZHnIR6h2iZqKhXFlGYIavk+MF9bp0mXP8lO7GEyiyKOr56Cs1GLR7ibFkPpl1RPY9LnISS/FJslHwkTEM8bUv1'
+              'UkigwMWcChw6URcgZMCaJ5RftFhBQ9gjJUIXx0PsvPIbyZ2smAqmiFe+vqn8dT9V1vIII3+T/00k8SvA5up66wsOzHN4IVBrgBR3'
+              'zE3tUOa48X4uxxNaMEFnRqQ8ZBNElbHqSIlBi9ucEU9gI+0STU0OdUtlGFziKHO3OXO4KWxbpPfol5Fat2hJABSYRg1lP+seDA8s'
+              'g3XoCMMRba4EKdUPkPRRbIa5tyKfCQLyIFP4MjojuLEL4gFRWgS90DR2RVmtlOBVq/YEQRxXmS5muzv8sz623SdhqhqGA3luwNp+'
+              '5V/5fEQzTiDUQYiGm7bw2kyWB00dPlnZrzWZWtVFboAglmPmoql4ZAoesDKVqKbh9SrKp6T6V8t8+uBK74erq5ub335zLTKrliCJ'
+              '6GCEEqKROaVn7njTsWjLmBazjPInLxBW2wBjnSn02d3DvUa9pl5l2+xJMjIN7EMQoP1u/mvHpCZt0KNo3//zHo8omLmKUrT/d/75'
+              '58605XymLODNIm3IrGNPwMz+yV+RF+FBOUMcpDH07ZkLag0tlDnao4YGEoSxMEoSe0Dyzw8nrDF8pWZIJS/XcaqfO1HhYpr+dCIM'
+              '8XIEW9ebWmF8sEHXcpXVf962gWRcS8zjJiBLwTSBsNzaLtuiNXulyG1DcKGChM9Dt6ZdDrk6w/TpxMA9JhhCSIdwJh1rMh4pD+T4'
+              'bMDvNwKJO7ZpRfV2CSWod7WHKzQLkK+OYP8GRTXgjPnV3Q+ifYkaPYUU7u5/6uEJYsfHK/zuCvwo4IRt/CavFHfz2wH++QUdCeCh'
+              'MFcdFH8hCUVsXFy5GyTSolWMR/WRu5znnA+Ozwajk8F4xD0fgqxLo2P7BJmH1DZySFKTt5ydiDb544n48LbDJkOpMakWumZt27Kn'
+              'qqw5BJKpEG/GnKYvjKCaZdiVxXPo2PVWRfzI8bKcxCbHBtm22+v3H16fnw7pv4+/o01e229X7M1Bgnq4u67NaMJtTqYlzLBEtJ+F'
+              '38o2vW2bgbfRCX2qCnCuIY3BlWyTeLe5slJo7vXcXL9YMVyugx45iVv2b2JniG5S2KF/uTzNMxANJ+y4KtVTMTwnNuGhSQYfvtz9'
+              'c4+b5bfs+eHq8v79w/2nm/cP13fvvzzc0dfA62dys8+GF4xH05qayTh2rYK02LR0eebHveF5GD/uy8VjK+jTEqIfePQTHIg+tij6'
+              'pY52WBFtE2ifjYkj2tyBmUGDGbJx4eyHUjBstdVW/WXfih0g9Uanes+8Xp/3T28IlhqT6taQp4ptabZu2GmWRw8wqv3dofWEvRXn'
+              '+9s4Z4NDWxqIgjpGmIJtXKlAIqca2Y76Q8AwYpF2QFHOBmvelENTJr6GeQNLHwEAAHfaK/zOggeurlA3dF5oQJ+Dx/AAjyWH4XmT'
+              'cfEppO07vyR8fCb62qOfXnh8tr+AdbtqheOzTiOy3y8ETYh6VNvm5i6de2wJhlDzDycHqPfDrCFyky1VhmVNqh48K1E07NwLzk5e'
+              'vH120vA27fzl66F7/EISNpRXHdaTxvdH1fImbGGf3qPy98mIth0mzFK+0sxTTSBWEId4Oj/wvn7J1pOMCsVYw9JEugYwaZcJbz/q'
+              'NtIuzg96j0u61cKNzJ0fMG3jKAfeLo2w6T7YJ9P+KCsK1Hq4XrWhxr3pSZoakC5YoLWDxgvKR9RKa+4/ERR0/X/r2vxmCzjBU50q'
+              'RZYIibpnPGUCaNKjw9rdg8oKYjWBNmHawHM+T+P5X7gRTIUsEd2Zu5aPdLejyj+0Ne6U2foIzH8rEIIIEjuMbPA3VyABFc80CZ3v'
+              '8npTWdEdvErD4HbP3W/Nna5ddEZHMknTESb12IzUB3R1zUm4aqnXt2qkBByPKgAGxpW2NSZBWYjxEcAufJXHjJ/iAWWhnfsdZmrj'
+              'yY/TsdE+GVy95i/VTgWs4DZvZYn39t7Gvs7KsqkBQDeeibJmgPNYLwNSCilnKTNI1u9WdkhTqGszMJ2OZqmZoxabgMqsaB7vNgE2'
+              'ko746A5Q8wFVTQ6RxAkitR9YGFAirsbtOxY3tipwVK5s7zP+WwdxV6HOTV21e4hrbivwFZ+sasjWO+6212llNTV3G0W+SXqsObYC'
+              'emSueLrWnC3PoMSdQzb2vEZrMZLm7ru9VWjWr86CXY+9wjmuA19qBWtTEUW2Sh0K6kpI4pLfaD4ttI1adE/4hMDoWpf9Wu7ZDcVf'
+              'nOlpd/RSHufuK56uXCMPUqHV5jYPGRd1vlBro8tBCtMprpImhXb99X5T5C3Dxv6VOlv00wXUsix+5SXpdopDDVwJPnQVuLxhtcrz'
+              'VE8GgxcXQRsugLq3W/u3SRsuEINA061iur6FW6stZp96CdVtUIojl9TVxR07FeMcEbe5EBlDT9jJ4mncH/L9WTrrQL354fanHh71'
+              'Elwqp0e25l5DyQW1T3Re+Ntui5sN5hJWgr4xTnLyKeFJMnQcT+F0AH5G3QMeDsGUO4p3l5foAi63M1XOZTbuKj2FlJ+IxLpAmKdc'
+              'wZeAWoj9mafstb8nyIc0WNsm3w905/vUPcmU6XPCYDK6Yrytt5lu3WVe7lfg1hy1tCamVWVu/m5wEVn99674zpUJYHzNu3bN1/oh'
+              '3fzgIFBeXCjbeOX99BWHl+1OJnOJzM4pE9kV9FZ+MXdkmg4ycOV9WGETlP3HAzLv6qScrwfgPI1E0uTZdGe+nD18PTge7RKYuzvo'
+              'vsKOKUPVL6CTMFCa1KTh+1VsdL0mGdtHlWyE1Z/t3O2qETrf2AuPB1TSeBi9/3cHB27a6+qPGXb+yMH9CQMpbcB/IAFF0V8+tf4P'
+              'PTwIRg=='
           )),
       }
 
@@ -1327,7 +1358,7 @@ blocks:
       def _qt_settings_dialog(QtWidgets, info):
           """Editable file-settings dialog (pre-filled with what was detected)."""
           dlg = QtWidgets.QDialog()
-          dlg.setWindowTitle("%s - file settings" % APP_NAME)
+          dlg.setWindowTitle("%s %s %s - file settings" % (APP_NAME, APP_VERSION, APP_STATUS))
           lay = QtWidgets.QFormLayout(dlg)
           lay.addRow(QtWidgets.QLabel("<b>%s</b>" % info.name))
           lay.addRow(QtWidgets.QLabel("Detected from: %s" % info.source))
@@ -1349,6 +1380,10 @@ blocks:
           lay.addRow("Centre frequency (MHz)", fc)
           lay.addRow("Data offset (bytes)", off)
           lay.addRow("", sw)
+          disc = QtWidgets.QLabel("<small>%s</small>" % APP_DISCLAIMER)
+          disc.setWordWrap(True)
+          disc.setMinimumWidth(460)
+          lay.addRow(disc)
           bb = QtWidgets.QDialogButtonBox(QtWidgets.QDialogButtonBox.Ok | QtWidgets.QDialogButtonBox.Cancel)
           bb.accepted.connect(dlg.accept)
           bb.rejected.connect(dlg.reject)
@@ -1621,9 +1656,7 @@ blocks:
           if in_grc_editor() or not _released("manual_" + which, pressed):
               return 0
           return _later(open_manual, which)
-    comment: 'THE PYTHON PROGRAM (embedded): file detection & reading, file chooser, FM demodulation,
-
-      whole-file spectrum analysis, matplotlib report, WAV export, archive, manual.'
+    comment: 'Embedded Python: file chooser + header detection (sets the variables), report, manual.'
   states:
     bus_sink: false
     bus_source: false
@@ -1968,49 +2001,6 @@ blocks:
     - 270
     rotation: 0
     state: enabled
-- name: start_pct
-  id: qtgui_range
-  parameters:
-    label: '''Position in file (%)'''
-    rangeType: float
-    start: '0'
-    stop: '99'
-    step: '1'
-    value: '0'
-    widget: counter_slider
-    min_len: '100'
-    orient: QtCore.Qt.Horizontal
-    gui_hint: 2,2,1,2
-    outputmsgname: value
-    comment: Jump to a position in the file while it plays
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 960
-    - 270
-    rotation: 0
-    state: enabled
-- name: loop
-  id: qtgui_check_box
-  parameters:
-    label: '''Loop file'''
-    type: int
-    'true': '1'
-    'false': '0'
-    value: '1'
-    gui_hint: 2,4,1,1
-    comment: ''
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1140
-    - 270
-    rotation: 0
-    state: enabled
 - name: btn_open
   id: qtgui_push_button
   parameters:
@@ -2079,10 +2069,10 @@ blocks:
     - 460
     rotation: 0
     state: enabled
-- name: btn_wav
+- name: btn_manual
   id: qtgui_push_button
   parameters:
-    label: '''Export audio WAV...'''
+    label: '''Manual'''
     type: int
     pressed: '1'
     released: '0'
@@ -2099,10 +2089,10 @@ blocks:
     - 370
     rotation: 0
     state: enabled
-- name: act_wav
+- name: act_manual
   id: variable
   parameters:
-    value: fmiq.export_wav_button(btn_wav, iq, tune_khz, fm_mode, tau)
+    value: fmiq.manual_button(btn_manual, 'small')
     comment: Button action (runs when the button is released)
   states:
     bus_sink: false
@@ -2110,74 +2100,6 @@ blocks:
     bus_structure: null
     coordinate:
     - 600
-    - 460
-    rotation: 0
-    state: enabled
-- name: btn_archive
-  id: qtgui_push_button
-  parameters:
-    label: '''Save analysis archive...'''
-    type: int
-    pressed: '1'
-    released: '0'
-    value: '0'
-    gui_hint: 3,3,1,1
-    outputmsgname: value
-    comment: ''
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 800
-    - 370
-    rotation: 0
-    state: enabled
-- name: act_archive
-  id: variable
-  parameters:
-    value: fmiq.archive_button(btn_archive, iq, tune_khz, fm_mode, tau)
-    comment: Button action (runs when the button is released)
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 800
-    - 460
-    rotation: 0
-    state: enabled
-- name: btn_manual
-  id: qtgui_push_button
-  parameters:
-    label: '''Manual'''
-    type: int
-    pressed: '1'
-    released: '0'
-    value: '0'
-    gui_hint: 3,4,1,1
-    outputmsgname: value
-    comment: ''
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1000
-    - 370
-    rotation: 0
-    state: enabled
-- name: act_manual
-  id: variable
-  parameters:
-    value: fmiq.manual_button(btn_manual, 'grc')
-    comment: Button action (runs when the button is released)
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1000
     - 460
     rotation: 0
     state: enabled
@@ -2190,7 +2112,7 @@ blocks:
     label2: '''Tuned channel'''
     label3: '''FM MPX spectrum'''
     label4: '''Audio spectrum'''
-    gui_hint: 4,0,1,5
+    gui_hint: 5,0,1,5
     comment: ''
   states:
     bus_sink: false
@@ -2201,140 +2123,17 @@ blocks:
     - 120
     rotation: 0
     state: enabled
-- name: iq_source
-  id: epy_block
+- name: file_src
+  id: blocks_file_source
   parameters:
-    _source_code: |
-      """
-      IQ File Source  (FM IQ Spectrum Analyser V1.0, 281126 - Andrew Thornett)
-
-      Plays an IQ recording in any of the formats the analyser understands
-      (cf32, cf64, ci16, ci24, ci32, ci32s24, cu8, ci8) and outputs complex
-      samples scaled to +-1 full scale. The file and its settings are chosen
-      when the program starts (variable 'iq').
-        path        : IQ file ('' = output silence)
-        fmt         : sample format key
-        data_offset : bytes to skip at the start (header)
-        data_bytes  : number of data bytes (0 = to end of file)
-        swap_iq     : swap I and Q (mirror the spectrum)
-        loop        : start again at the end of the file
-        start_pct   : jump to this position in the file (0-100 %), can be changed while running
-      """
-      import os
-      import threading
-      import numpy as np
-      from gnuradio import gr
-
-      _BPS = {"cf32": 8, "cf64": 16, "ci16": 4, "ci24": 6, "ci32": 8, "ci32s24": 8, "cu8": 2, "ci8": 2}
-
-
-      def _convert(raw, fmt):
-          if fmt == "cf32":
-              return np.frombuffer(raw, dtype="<c8")
-          if fmt == "cf64":
-              return np.frombuffer(raw, dtype="<c16").astype(np.complex64)
-          if fmt == "ci16":
-              a = np.frombuffer(raw, dtype="<i2").astype(np.float32) * (1.0 / 32768.0)
-          elif fmt == "cu8":
-              a = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 127.5) * (1.0 / 128.0)
-          elif fmt == "ci8":
-              a = np.frombuffer(raw, dtype=np.int8).astype(np.float32) * (1.0 / 128.0)
-          elif fmt == "ci32":
-              a = np.frombuffer(raw, dtype="<i4").astype(np.float32) * (1.0 / 2147483648.0)
-          elif fmt == "ci32s24":
-              a = np.frombuffer(raw, dtype="<i4").astype(np.float32) * (1.0 / 8388608.0)
-          elif fmt == "ci24":
-              b = np.frombuffer(raw, dtype=np.uint8)
-              b = b[: (len(b) // 3) * 3].reshape(-1, 3).astype(np.int32)
-              v = b[:, 0] | (b[:, 1] << 8) | (b[:, 2] << 16)
-              v = np.where(v >= 0x800000, v - 0x1000000, v)
-              a = v.astype(np.float32) * (1.0 / 8388608.0)
-          else:
-              a = np.zeros(0, np.float32)
-          return a[0::2] + 1j * a[1::2]
-
-
-      class blk(gr.sync_block):
-          def __init__(self, path="", fmt="cf32", data_offset=0, data_bytes=0, swap_iq=False,
-                       loop=True, start_pct=0.0):
-              gr.sync_block.__init__(self, name="IQ File Source", in_sig=None, out_sig=[np.complex64])
-              self._lock = threading.Lock()
-              self.fmt = fmt if fmt in _BPS else "cf32"
-              self._bps = _BPS[self.fmt]
-              self.path = path
-              self.data_offset = int(data_offset)
-              self.swap_iq = bool(swap_iq)
-              self.loop = bool(loop)
-              self._fh = None
-              self._n = 0
-              self._pos = 0
-              if path and os.path.isfile(path):
-                  size = os.path.getsize(path)
-                  nbytes = int(data_bytes) if int(data_bytes) > 0 else size - self.data_offset
-                  nbytes = min(nbytes, size - self.data_offset)
-                  self._n = max(0, nbytes // self._bps)
-                  self._fh = open(path, "rb")
-              self._start_pct = 0.0
-              self.start_pct = start_pct
-
-          @property
-          def start_pct(self):
-              return self._start_pct
-
-          @start_pct.setter
-          def start_pct(self, v):
-              self._start_pct = float(v)
-              with self._lock:
-                  self._pos = int(min(max(self._start_pct, 0.0), 100.0) / 100.0 * self._n)
-                  if self._pos >= self._n:
-                      self._pos = 0
-
-          def stop(self):
-              if self._fh is not None:
-                  self._fh.close()
-                  self._fh = None
-              return True
-
-          def work(self, input_items, output_items):
-              out = output_items[0]
-              n = len(out)
-              if self._fh is None or self._n == 0:
-                  out[:] = 0
-                  return n
-              done = 0
-              with self._lock:
-                  while done < n:
-                      if self._pos >= self._n:
-                          if self.loop:
-                              self._pos = 0
-                          else:
-                              out[done:] = 0
-                              done = n
-                              break
-                      k = min(n - done, self._n - self._pos, 1 << 18)
-                      self._fh.seek(self.data_offset + self._pos * self._bps)
-                      raw = self._fh.read(k * self._bps)
-                      got = len(raw) // self._bps
-                      if got == 0:
-                          self._n = self._pos
-                          continue
-                      x = _convert(raw[: got * self._bps], self.fmt)
-                      if self.swap_iq:
-                          x = x.imag + 1j * x.real
-                      out[done:done + got] = x
-                      done += got
-                      self._pos += got
-              return n
-    path: iq.path
-    fmt: iq.fmt
-    data_offset: iq.data_offset
-    data_bytes: iq.data_bytes
-    swap_iq: iq.swap_iq
-    loop: loop
-    start_pct: start_pct
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    comment: 'IQ File Source (embedded Python): reads cf32/cf64/ci16/ci24/ci32/cu8/ci8 files'
+    file: iq.play_path
+    type: byte
+    repeat: 'True'
+    offset: iq.play_offset
+    length: iq.play_length
+    begin_tag: pmt.PMT_NIL
+    vlen: '1'
+    comment: 1. Reads the raw bytes of the IQ data (header skipped with 'offset', length = data size)
   states:
     bus_sink: false
     bus_source: false
@@ -2344,21 +2143,93 @@ blocks:
     - 640
     rotation: 0
     state: enabled
-- name: throttle
-  id: blocks_throttle
+- name: bytes_to_iq
+  id: epy_block
   parameters:
-    type: complex
-    samples_per_second: samp_rate
-    vlen: '1'
-    ignoretag: 'True'
-    comment: Plays the file in real time
+    _source_code: |
+      """
+      Bytes -> IQ  (FM IQ Spectrum Analyser small-blocks version V1.1, 091226 - Andrew Thornett)
+
+      Takes the raw byte stream from a File Source (type: byte) and turns it into
+      complex samples scaled to +-1 full scale. One complex sample is made from
+      'bps' input bytes, so this is a decimating block (decimation = bytes per sample).
+        fmt     : cf32, cf64, ci16, ci24, ci32, ci32s24, cu8, ci8
+        swap_iq : swap I and Q (mirror the spectrum)
+      """
+      import numpy as np
+      from gnuradio import gr
+
+      _BPS = {"cf32": 8, "cf64": 16, "ci16": 4, "ci24": 6, "ci32": 8, "ci32s24": 8, "cu8": 2, "ci8": 2}
+
+
+      class blk(gr.decim_block):
+          def __init__(self, fmt="cf32", swap_iq=False):
+              self.fmt = fmt if fmt in _BPS else "cf32"
+              gr.decim_block.__init__(self, name="Bytes -> IQ", in_sig=[np.uint8],
+                                      out_sig=[np.complex64], decim=_BPS[self.fmt])
+              self.swap_iq = bool(swap_iq)
+
+          def work(self, input_items, output_items):
+              out = output_items[0]
+              n = len(out)
+              raw = input_items[0][: n * _BPS[self.fmt]].tobytes()
+              f = self.fmt
+              if f == "cf32":
+                  x = np.frombuffer(raw, dtype="<c8")
+              elif f == "cf64":
+                  x = np.frombuffer(raw, dtype="<c16")
+              else:
+                  if f == "ci16":
+                      a = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+                  elif f == "cu8":
+                      a = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 127.5) / 128.0
+                  elif f == "ci8":
+                      a = np.frombuffer(raw, dtype=np.int8).astype(np.float32) / 128.0
+                  elif f == "ci32":
+                      a = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 2147483648.0
+                  elif f == "ci32s24":
+                      a = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 8388608.0
+                  else:  # ci24
+                      b = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3).astype(np.int32)
+                      v = b[:, 0] | (b[:, 1] << 8) | (b[:, 2] << 16)
+                      v = np.where(v >= 0x800000, v - 0x1000000, v)
+                      a = v.astype(np.float32) / 8388608.0
+                  x = a[0::2] + 1j * a[1::2]
+              if self.swap_iq:
+                  x = x.imag + 1j * x.real
+              out[:] = x
+              return n
+    fmt: iq.play_fmt
+    swap_iq: iq.swap_iq
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    comment: 2. Bytes -> complex IQ for the file's sample format (embedded Python)
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 260
-    - 640
+    - 8
+    - 800
+    rotation: 0
+    state: enabled
+- name: throttle
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: samp_rate
+    vlen: '1'
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    comment: 3. Real-time playback rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 240
+    - 800
     rotation: 0
     state: enabled
 - name: rf_spectrum
@@ -2373,20 +2244,17 @@ blocks:
     ymin: '-130'
     ymax: '0'
     grid: 'True'
-    autoscale: 'False'
     ctrlpanel: 'True'
     nconnections: '1'
     gui_hint: tabs@0
-    label: '''Relative Gain'''
-    units: '''dB'''
     comment: ''
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 520
     - 480
+    - 520
     rotation: 0
     state: enabled
 - name: rf_waterfall
@@ -2399,7 +2267,6 @@ blocks:
     bw: samp_rate
     int_min: '-120'
     int_max: '-20'
-    grid: 'False'
     nconnections: '1'
     gui_hint: tabs@1
     comment: ''
@@ -2408,26 +2275,139 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 520
-    - 600
+    - 480
+    - 640
     rotation: 0
     state: enabled
-- name: xlate
-  id: freq_xlating_fir_filter_xxx
+- name: rf_mag2
+  id: blocks_complex_to_mag_squared
   parameters:
-    type: ccf
-    decim: dec1
-    taps: firdes.low_pass(1, samp_rate, chan_cut, chan_trans)
-    center_freq: tune_khz*1e3
-    samp_rate: samp_rate
-    comment: Tunes to the station (tune_khz) and filters the FM channel, decimating to ~200 ksps
+    vlen: '1'
+    comment: 'RF power meter: |x|^2'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 520
-    - 720
+    - 480
+    - 760
+    rotation: 0
+    state: enabled
+- name: rf_avg
+  id: blocks_moving_average_xx
+  parameters:
+    type: float
+    length: int(samp_rate/10)
+    scale: 10/samp_rate
+    max_iter: '4000'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 700
+    - 740
+    rotation: 0
+    state: enabled
+- name: rf_db
+  id: blocks_nlog10_ff
+  parameters:
+    n: '10'
+    k: '0'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 940
+    - 760
+    rotation: 0
+    state: enabled
+- name: rf_power
+  id: qtgui_number_sink
+  parameters:
+    name: ''''''
+    type: float
+    nconnections: '1'
+    graph_type: qtgui.NUM_GRAPH_HORIZ
+    autoscale: 'False'
+    avg: '0'
+    update_time: '0.20'
+    min: '-100'
+    max: '0'
+    label1: '''RF power (dBFS)'''
+    unit1: '''dB'''
+    gui_hint: 4,0,1,2
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1160
+    - 740
+    rotation: 0
+    state: enabled
+- name: lo
+  id: analog_sig_source_x
+  parameters:
+    type: complex
+    samp_rate: samp_rate
+    waveform: analog.GR_COS_WAVE
+    freq: -tune_khz*1e3
+    amp: '1'
+    offset: '0'
+    phase: '0'
+    showports: 'False'
+    comment: 4. Local oscillator at minus the tuning offset
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 240
+    - 920
+    rotation: 0
+    state: enabled
+- name: mixer
+  id: blocks_multiply_xx
+  parameters:
+    type: complex
+    num_inputs: '2'
+    vlen: '1'
+    comment: '5. Mixer: shifts the station to 0 Hz'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 480
+    - 900
+    rotation: 0
+    state: enabled
+- name: chan_lpf
+  id: low_pass_filter
+  parameters:
+    type: fir_filter_ccf
+    decim: dec1
+    interp: '1'
+    gain: '1'
+    samp_rate: samp_rate
+    cutoff_freq: chan_cut
+    width: chan_trans
+    beta: '6.76'
+    comment: 6. Channel filter + decimation to ~200 ksps
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 660
+    - 880
     rotation: 0
     state: enabled
 - name: chan_spectrum
@@ -2451,22 +2431,22 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 820
-    - 600
+    - 900
+    - 840
     rotation: 0
     state: enabled
 - name: fm_demod
   id: analog_quadrature_demod_cf
   parameters:
     gain: quad_rate/(2*3.141592653589793*dev)
-    comment: FM discriminator; output = deviation / max deviation (the MPX signal)
+    comment: 7. FM discriminator -> MPX
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 820
-    - 740
+    - 900
+    - 960
     rotation: 0
     state: enabled
 - name: mpx_spectrum
@@ -2490,8 +2470,171 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1080
-    - 600
+    - 1160
+    - 860
+    rotation: 0
+    state: enabled
+- name: pilot_bpf
+  id: band_pass_filter
+  parameters:
+    type: fir_filter_fff
+    decim: '1'
+    interp: '1'
+    gain: '1'
+    samp_rate: quad_rate
+    low_cutoff_freq: 18.5e3
+    high_cutoff_freq: 19.5e3
+    width: 1.5e3
+    beta: '6.76'
+    comment: 8a. 19 kHz stereo pilot band-pass
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1160
+    - 1000
+    rotation: 0
+    state: enabled
+- name: pilot_sq
+  id: blocks_multiply_xx
+  parameters:
+    type: float
+    num_inputs: '2'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1420
+    - 1000
+    rotation: 0
+    state: enabled
+- name: pilot_avg
+  id: blocks_moving_average_xx
+  parameters:
+    type: float
+    length: int(quad_rate/5)
+    scale: 5/quad_rate
+    max_iter: '4000'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1580
+    - 980
+    rotation: 0
+    state: enabled
+- name: pilot_db
+  id: blocks_nlog10_ff
+  parameters:
+    n: '10'
+    k: '0'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1800
+    - 1000
+    rotation: 0
+    state: enabled
+- name: mpx_sq
+  id: blocks_multiply_xx
+  parameters:
+    type: float
+    num_inputs: '2'
+    vlen: '1'
+    comment: 8b. MPX total power (reference)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1420
+    - 1120
+    rotation: 0
+    state: enabled
+- name: mpx_avg
+  id: blocks_moving_average_xx
+  parameters:
+    type: float
+    length: int(quad_rate/5)
+    scale: 5/quad_rate
+    max_iter: '4000'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1580
+    - 1100
+    rotation: 0
+    state: enabled
+- name: mpx_db
+  id: blocks_nlog10_ff
+  parameters:
+    n: '10'
+    k: '0'
+    vlen: '1'
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1800
+    - 1120
+    rotation: 0
+    state: enabled
+- name: pilot_rel
+  id: blocks_sub_xx
+  parameters:
+    type: float
+    num_inputs: '2'
+    vlen: '1'
+    comment: pilot dB - MPX dB
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2000
+    - 1040
+    rotation: 0
+    state: enabled
+- name: pilot_meter
+  id: qtgui_number_sink
+  parameters:
+    name: ''''''
+    type: float
+    nconnections: '1'
+    graph_type: qtgui.NUM_GRAPH_HORIZ
+    autoscale: 'False'
+    avg: '0'
+    update_time: '0.20'
+    min: '-60'
+    max: '0'
+    label1: '''Stereo pilot (dB rel. MPX; about -20 dB = stereo)'''
+    unit1: '''dB'''
+    gui_hint: 4,2,1,3
+    comment: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2160
+    - 1020
     rotation: 0
     state: enabled
 - name: audio_lpf
@@ -2505,14 +2648,14 @@ blocks:
     cutoff_freq: audio_cut
     width: audio_trans
     beta: '6.76'
-    comment: Mono audio (L+R) low-pass, decimates to >=48 ksps
+    comment: 9. Mono audio low-pass, decimate to >=48 ksps
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1080
-    - 720
+    - 1160
+    - 1240
     rotation: 0
     state: enabled
 - name: deemph
@@ -2520,14 +2663,14 @@ blocks:
   parameters:
     samp_rate: audio_mid
     tau: tau
-    comment: ''
+    comment: 10. De-emphasis
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1320
-    - 740
+    - 1420
+    - 1260
     rotation: 0
     state: enabled
 - name: resamp
@@ -2539,14 +2682,14 @@ blocks:
     nfilts: '32'
     atten: '100'
     samp_delay: '0'
-    comment: Resample to exactly 48 kHz for the sound card
+    comment: 11. Resample to 48 kHz
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1320
-    - 840
+    - 1640
+    - 1260
     rotation: 0
     state: enabled
 - name: vol
@@ -2555,14 +2698,14 @@ blocks:
     type: float
     const: audio_gain
     vlen: '1'
-    comment: ''
+    comment: 12. Volume / audio on-off
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1560
-    - 840
+    - 1900
+    - 1280
     rotation: 0
     state: enabled
 - name: speaker
@@ -2578,8 +2721,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1760
-    - 840
+    - 2100
+    - 1280
     rotation: 0
     state: enabled
 - name: audio_spectrum
@@ -2603,12 +2746,16 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1760
-    - 700
+    - 1900
+    - 1380
     rotation: 0
     state: enabled
 connections:
-- - iq_source
+- - file_src
+  - '0'
+  - bytes_to_iq
+  - '0'
+- - bytes_to_iq
   - '0'
   - throttle
   - '0'
@@ -2622,19 +2769,91 @@ connections:
   - '0'
 - - throttle
   - '0'
-  - xlate
+  - rf_mag2
   - '0'
-- - xlate
+- - rf_mag2
+  - '0'
+  - rf_avg
+  - '0'
+- - rf_avg
+  - '0'
+  - rf_db
+  - '0'
+- - rf_db
+  - '0'
+  - rf_power
+  - '0'
+- - throttle
+  - '0'
+  - mixer
+  - '0'
+- - lo
+  - '0'
+  - mixer
+  - '1'
+- - mixer
+  - '0'
+  - chan_lpf
+  - '0'
+- - chan_lpf
   - '0'
   - chan_spectrum
   - '0'
-- - xlate
+- - chan_lpf
   - '0'
   - fm_demod
   - '0'
 - - fm_demod
   - '0'
   - mpx_spectrum
+  - '0'
+- - fm_demod
+  - '0'
+  - pilot_bpf
+  - '0'
+- - pilot_bpf
+  - '0'
+  - pilot_sq
+  - '0'
+- - pilot_bpf
+  - '0'
+  - pilot_sq
+  - '1'
+- - pilot_sq
+  - '0'
+  - pilot_avg
+  - '0'
+- - pilot_avg
+  - '0'
+  - pilot_db
+  - '0'
+- - pilot_db
+  - '0'
+  - pilot_rel
+  - '0'
+- - fm_demod
+  - '0'
+  - mpx_sq
+  - '0'
+- - fm_demod
+  - '0'
+  - mpx_sq
+  - '1'
+- - mpx_sq
+  - '0'
+  - mpx_avg
+  - '0'
+- - mpx_avg
+  - '0'
+  - mpx_db
+  - '0'
+- - mpx_db
+  - '0'
+  - pilot_rel
+  - '1'
+- - pilot_rel
+  - '0'
+  - pilot_meter
   - '0'
 - - fm_demod
   - '0'

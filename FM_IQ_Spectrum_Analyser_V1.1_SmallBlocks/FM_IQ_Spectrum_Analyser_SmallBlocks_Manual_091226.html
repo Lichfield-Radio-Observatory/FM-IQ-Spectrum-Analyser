@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>FM IQ Spectrum Analyser V1.0 &ndash; Small-blocks version &ndash; Manual 281126</title><style>
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>FM IQ Spectrum Analyser V1.1 &ndash; Small-blocks version &ndash; Manual 091226</title><style>
 body{font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 20px;color:#222;line-height:1.5}
 h1{color:#1f3f7f;border-bottom:3px solid #1f3f7f;padding-bottom:6px}
 h2{color:#1f3f7f;margin-top:30px;border-bottom:1px solid #ccd}
@@ -13,7 +13,9 @@ pre{background:#f4f6fa;border:1px solid #d6dbe6;padding:10px;overflow-x:auto}
 .meta{color:#555}
 nav ol{columns:2}
 </style></head><body>
-<h1>FM IQ Spectrum Analyser V1.0 &ndash; Small-blocks version &ndash; Manual 281126</h1><p class="meta">File: <code>FM_IQ_Spectrum_Analyser_SmallBlocks_281126.grc</code> (GNU Radio Companion 3.10)<br>Version V1.0 &ndash; 281126 &ndash; Andrew Thornett &ndash; astronomy.me.uk &ndash; andrew@thornett.net</p>
+<h1>FM IQ Spectrum Analyser V1.1 &ndash; Small-blocks version &ndash; Manual 091226</h1><p class="meta">File: <code>FM_IQ_Spectrum_Analyser_SmallBlocks_091226.grc</code> (GNU Radio Companion 3.10)<br>Version V1.1 BETA &ndash; 091226 &ndash; Andrew Thornett &ndash; astronomy.me.uk &ndash; andrew@thornett.net</p>
+<div class="note"><b>BETA software &ndash; disclaimer.</b> FM IQ Spectrum Analyser is amateur-produced software and is kept permanently in beta. It comes with <b>no guarantees of any kind</b>: no guarantee that it works correctly or that its results are right, and no guarantee of security. The author accepts <b>no liability for any damage or loss</b>, however caused, from using it. <b>Use it at your own risk.</b><br>Please report any problems you find to <a href="mailto:contact@astronomy.me.uk">contact@astronomy.me.uk</a>. The same disclaimer is shown in the file-settings window each time a file is opened.</div>
+
 
 <nav><b>Contents</b><ol><li><a href="#what">What it is</a></li><li><a href="#start">Starting</a></li>
 <li><a href="#chain">The signal chain, block by block</a></li><li><a href="#controls">Controls and meters</a></li>
@@ -25,7 +27,7 @@ step and every connection can be seen, studied and changed in GNU Radio Companio
 comment (turn on <i>View &rarr; Show Block Comments</i>). Only two pieces are embedded Python: the <code>fmiq</code>
 module, which shows the file dialogs and sets the variables, and the small <i>Bytes &rarr; IQ</i> converter.</p>
 <h2 id="start">Starting</h2>
-<ol><li>Open <code>FM_IQ_Spectrum_Analyser_SmallBlocks_281126.grc</code> in GNU Radio Companion 3.10 and press <kbd>F6</kbd>.</li>
+<ol><li>Open <code>FM_IQ_Spectrum_Analyser_SmallBlocks_091226.grc</code> in GNU Radio Companion 3.10 and press <kbd>F6</kbd>.</li>
 <li>Choose your IQ file, then check the file settings (format, sample rate, centre frequency, offset, swap I/Q) and press OK.</li>
 <li>The window opens tuned to the strongest signal. Audio is off until you tick <i>Audio on</i>.</li></ol>
 <h2 id="chain">The signal chain, block by block</h2>
@@ -144,8 +146,10 @@ A wrong sample rate makes everything look stretched or squashed and the audio so
 Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). You may use, study,
 share and modify it; if you distribute a modified version (or run it as a network service) you must make your
 source code available under the same licence. There is no warranty.</p>
+<p><b>Problems and feedback:</b> please write to <a href="mailto:contact@astronomy.me.uk">contact@astronomy.me.uk</a>. See the BETA disclaimer at the top of this manual.</p>
 <h2>Version history</h2>
 <table><tr><th>Version</th><th>Date</th><th>Changes</th></tr>
-<tr><td>V1.0</td><td>28/11/2026</td><td>First release.</td></tr></table>
-<p class="meta">FM IQ Spectrum Analyser small-blocks version V1.0 &ndash; 281126</p>
+<tr><td>V1.0</td><td>28/11/2026</td><td>First release.</td></tr>
+<tr><td>V1.1</td><td>09/12/2026</td><td>Software declared permanently BETA. Disclaimer added to the program and to this manual. Problem reports and feedback now go to contact@astronomy.me.uk.</td></tr></table>
+<p class="meta">FM IQ Spectrum Analyser small-blocks version V1.1 &ndash; 091226</p>
 </body></html>
