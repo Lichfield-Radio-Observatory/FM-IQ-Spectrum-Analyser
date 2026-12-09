@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>FM IQ Spectrum Analyser V1.0 &ndash; GNU Radio version &ndash; Manual 281126</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 20px;color:#222;line-height:1.5}
+h1{color:#1f3f7f;border-bottom:3px solid #1f3f7f;padding-bottom:6px}
+h2{color:#1f3f7f;margin-top:30px;border-bottom:1px solid #ccd}
+h3{color:#33507f}
+table{border-collapse:collapse;margin:10px 0;width:100%}
+th,td{border:1px solid #bbc;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#e8eef8}
+code,kbd{background:#f2f2f6;padding:1px 4px;border-radius:3px;font-family:Consolas,monospace}
+pre{background:#f4f6fa;border:1px solid #d6dbe6;padding:10px;overflow-x:auto}
+.note{background:#fff8e0;border-left:4px solid #e0b000;padding:8px 12px;margin:10px 0}
+.tip{background:#e9f6ec;border-left:4px solid #2ca02c;padding:8px 12px;margin:10px 0}
+.meta{color:#555}
+nav ol{columns:2}
+</style></head><body>
+<h1>FM IQ Spectrum Analyser V1.0 &ndash; GNU Radio version &ndash; Manual 281126</h1><p class="meta">File: <code>FM_IQ_Spectrum_Analyser_281126.grc</code> (GNU Radio Companion 3.10)<br>Version V1.0 &ndash; 281126 &ndash; Andrew Thornett &ndash; astronomy.me.uk &ndash; andrew@thornett.net</p>
+
+<nav><b>Contents</b><ol><li><a href="#what">What it does</a></li><li><a href="#need">What you need</a></li>
+<li><a href="#start">Starting the program</a></li><li><a href="#controls">Controls</a></li>
+<li><a href="#displays">Reading the displays</a></li><li><a href="#buttons">Report, audio export and archive</a></li>
+<li><a href="#formats">Supported IQ file types</a></li><li><a href="#inside">Inside the flowgraph</a></li>
+<li><a href="#trouble">Troubleshooting</a></li><li><a href="#licence">Licence</a></li></ol></nav>
+
+<h2 id="what">What it does</h2>
+<p>This program processes an FM IQ recording and plots its spectrum on the screen. When it opens you choose
+the file; it then plays the file through GNU Radio and shows, live:</p>
+<ul><li>the RF spectrum and a waterfall of the whole recorded band,</li>
+<li>the tuned station's channel,</li>
+<li>the demodulated FM multiplex (MPX) spectrum with the stereo pilot, stereo sub-carrier and RDS,</li>
+<li>the audio spectrum, and the audio itself if you switch it on.</li></ul>
+<p>A <b>whole-file spectrum report</b> analyses the entire recording (not just what is playing) and draws it in a
+separate window. You can also export the demodulated audio of the whole file as a WAV, and save an archive of
+the results (plots, CSV data, summary) for offline use.</p>
+<p>The program is written in Python and the Python is <b>embedded inside the .grc file</b>: there are no
+separate .py files to keep with it. GNU Radio Companion writes them out itself when the flowgraph is run.</p>
+
+<h2 id="need">What you need</h2>
+<ul><li>GNU Radio 3.10 with GNU Radio Companion, e.g. radioconda on Windows (includes numpy, PyQt5 and matplotlib).</li>
+<li>An FM IQ recording (see <a href="#formats">supported file types</a>).</li>
+<li>A sound card for audio (optional &ndash; audio starts switched <b>off</b>).</li></ul>
+
+<h2 id="start">Starting the program</h2>
+<ol>
+<li>Open <code>FM_IQ_Spectrum_Analyser_281126.grc</code> in GNU Radio Companion.</li>
+<li>Press <kbd>F6</kbd> (or the &#9654; Execute button). GNU Radio generates and runs the program.</li>
+<li>An <b>Open</b> dialog appears &ndash; choose your IQ file.</li>
+<li>The <b>file settings</b> dialog shows what was detected (format, sample rate, centre frequency,
+data offset, swap I/Q). Check it, change anything that is wrong, and press <b>OK</b>.</li>
+<li>The program scans the file, tunes to the strongest signal it finds, and opens the main window.</li></ol>
+<div class="tip">In the GRC editor itself no dialogs appear &ndash; the variables simply show defaults
+(2.4 Msps, 100 MHz). The file is chosen only when the program runs.</div>
+<p>You can also run the generated <code>fm_iq_spectrum_analyser.py</code> directly with Python
+(<code>python fm_iq_spectrum_analyser.py</code>), optionally followed by an IQ file name to skip the Open dialog.</p>
+
+<h2 id="controls">Controls</h2>
+<table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>File line (top)</td><td>File name, format, sample rate, centre frequency and length.</td></tr>
+<tr><td>Tune offset (kHz)</td><td>Which signal to demodulate, as an offset from the centre frequency. Starts on the strongest signal found.
+The <i>Tuned channel</i> tab shows what you are tuned to.</td></tr>
+<tr><td>FM mode</td><td><b>Broadcast WFM</b> (75 kHz deviation, 200 kHz channel) or <b>Narrowband FM</b> (5 kHz deviation, 16 kHz channel) for two-way radio, amateur and satellite signals.</td></tr>
+<tr><td>Audio on</td><td>Switches the sound on (off at start).</td></tr>
+<tr><td>Volume</td><td>0 to 2.</td></tr>
+<tr><td>Position in file (%)</td><td>Jumps to that point in the recording.</td></tr>
+<tr><td>Loop file</td><td>Start again at the end (ticked by default). Unticked, the displays go quiet at the end.</td></tr>
+<tr><td>Open another IQ file...</td><td>Choose a new file; the program restarts itself with it (sample rate and filters are set at start-up).</td></tr>
+<tr><td>Whole-file spectrum report</td><td>See below.</td></tr>
+<tr><td>Export audio WAV...</td><td>See below.</td></tr>
+<tr><td>Save analysis archive...</td><td>See below.</td></tr>
+<tr><td>Manual</td><td>Opens this manual.</td></tr></table>
+<p>Each spectrum display has GNU Radio's own control panel (right-hand side): averaging, max/min hold,
+autoscale and FFT size. Mouse-wheel zooms; middle-click opens more options.</p>
+
+<h2 id="displays">Reading the displays</h2>
+<h3>RF spectrum</h3>
+<p>The spectrum of the whole recording around the centre frequency. Each broadcast FM station appears as a
+flat-topped hump about 200 kHz wide. A narrow spike exactly in the middle is usually the receiver's
+DC offset, not a signal. Levels are in dB relative to full scale (dBFS): 0 dB is a sine wave filling the ADC.</p>
+<h3>Waterfall</h3>
+<p>Frequency across, time up the page, colour = strength. Fading, interference and signals that come and go show up here.</p>
+<h3>Tuned channel</h3>
+<p>Only the station you have tuned to, after the channel filter. Use it to centre the station: the hump
+should sit symmetrically about the middle.</p>
+<h3>FM multiplex (MPX) spectrum</h3>
+<p>This is what comes out of the FM demodulator &ndash; the &ldquo;baseband&rdquo; a broadcast station transmits:</p>
+<table>
+<tr><th>Frequency</th><th>What it is</th></tr>
+<tr><td>30 Hz &ndash; 15 kHz</td><td>Mono programme (left + right)</td></tr>
+<tr><td>19 kHz</td><td>Stereo pilot tone &ndash; a sharp line here means the station is in stereo</td></tr>
+<tr><td>23 &ndash; 53 kHz</td><td>Stereo difference signal (left &minus; right), centred on 38 kHz</td></tr>
+<tr><td>57 kHz</td><td>RDS data (station name, radiotext) &ndash; a small hump about &plusmn;2.4 kHz wide</td></tr>
+<tr><td>above 60 kHz</td><td>Sometimes other sub-carriers; otherwise noise</td></tr>
+</table>
+<p>A level of 0 dB corresponds to a sine wave at full deviation (75 kHz for broadcast FM, 5 kHz for narrowband).
+A weak or noisy station shows a noise floor rising towards higher MPX frequencies &ndash; that is normal for FM.</p>
+<h3>Audio spectrum</h3>
+<p>The mono audio after de-emphasis and the 15 kHz audio filter, resampled to 48 kHz.</p>
+
+<h2 id="buttons">Report, audio export and archive</h2>
+<h3>Whole-file spectrum report</h3>
+<p>Reads the <b>whole</b> file (up to 1500 FFTs of 4096 points spread evenly through it) and opens a
+matplotlib window with four plots: the averaged RF spectrum (the tuned frequency marked in red), the waterfall
+of the whole file, the MPX spectrum and the audio spectrum of the first 10 seconds of the tuned station. The window's toolbar can zoom, pan and save
+the picture. A text summary is printed in the GNU Radio console: signals found, mean power, clipping, peak
+deviation, stereo pilot level (stereo if more than 10 dB above the local noise) and whether RDS is likely.</p>
+<h3>Export audio WAV...</h3>
+<p>Demodulates the <b>whole</b> file at the current tuning and mode and saves it as a 16-bit mono 48 kHz WAV.
+The suggested name is the IQ file's name plus <code>_FMaudio_DDMMYY.wav</code>.</p>
+<h3>Save analysis archive...</h3>
+<p>Choose a folder; a sub-folder <code>&lt;file&gt;_analysis_DDMMYY</code> is created containing the report picture (PNG),
+the RF, MPX and audio spectra and the power-against-time data (CSV, readable in Excel), the summary (TXT), all
+settings (JSON) and the analysed audio (WAV). Everything works offline.</p>
+
+<h2 id="formats">Supported IQ file types</h2>
+<p>When you choose a file the program reads its header or name and fills in the <b>file settings</b>
+(sample format, sample rate, centre frequency, data offset). You can check and change them in the
+file-settings dialog before anything is processed. Anything it could not work out is shown in red.</p>
+<table>
+<tr><th>Recorded by</th><th>File</th><th>What is read automatically</th></tr>
+<tr><td>SDR# (Airspy, RTL-SDR), HDSDR, SDRuno (SDRplay RSP/RSPduo), SDR Console, SDRangel (WAV mode)</td>
+<td><code>.wav</code> 8/16/24/32-bit integer or 32-bit float, 2 channels; RF64 (&gt;4 GB) files too</td>
+<td>Format and sample rate from the WAV header; centre frequency from the <code>auxi</code> chunk,
+or from the file name (<code>..._98500000Hz_IQ.wav</code>, <code>..._98500kHz_RF.wav</code>)</td></tr>
+<tr><td>SDRangel</td><td><code>.sdriq</code> (16-bit or 24-bit)</td><td>Everything from the 32-byte header</td></tr>
+<tr><td>SigMF</td><td><code>.sigmf-data</code> + <code>.sigmf-meta</code></td><td>Everything from the metadata (little-endian types)</td></tr>
+<tr><td>GQRX</td><td><code>gqrx_DATE_TIME_FREQ_RATE_fc.raw</code></td><td>cf32; frequency and rate from the name</td></tr>
+<tr><td>GNU Radio File Sink</td><td><code>.cfile .cf32 .fc32 .raw .dat .iq</code></td><td>cf32 (complex float). Rate/frequency from the name if present
+(e.g. <code>2.4Msps</code>, <code>98.5MHz</code>), otherwise enter them</td></tr>
+<tr><td>rtl_sdr</td><td><code>.bin .cu8</code></td><td>8-bit unsigned (cu8). Default rate 2.048 Msps if not in the name &ndash; check it</td></tr>
+<tr><td>HackRF (hackrf_transfer)</td><td><code>.cs8 .ci8</code></td><td>8-bit signed (ci8)</td></tr>
+<tr><td>Other 16-bit</td><td><code>.cs16 .sc16 .ci16</code></td><td>16-bit signed (ci16)</td></tr>
+</table>
+<table>
+<tr><th>Format key</th><th>Meaning</th><th>Bytes per I/Q pair</th></tr>
+<tr><td>cf32</td><td>complex 32-bit float</td><td>8</td></tr>
+<tr><td>cf64</td><td>complex 64-bit float</td><td>16</td></tr>
+<tr><td>ci16</td><td>16-bit signed integers</td><td>4</td></tr>
+<tr><td>ci24</td><td>24-bit packed signed integers (24-bit WAV)</td><td>6</td></tr>
+<tr><td>ci32</td><td>32-bit signed integers</td><td>8</td></tr>
+<tr><td>ci32s24</td><td>24-bit values in 32-bit words (SDRangel 24-bit)</td><td>8</td></tr>
+<tr><td>cu8</td><td>8-bit unsigned (RTL-SDR)</td><td>2</td></tr>
+<tr><td>ci8</td><td>8-bit signed (HackRF)</td><td>2</td></tr>
+</table>
+<div class="note"><b>If the spectrum looks wrong</b> (noise only, a mirror image, or stations in the wrong
+place) the file settings are wrong: re-open the file and change the format, sample rate or <i>Swap I and Q</i>.
+A wrong sample rate makes everything look stretched or squashed and the audio sound fast or slow.</div>
+
+<h2 id="inside">Inside the flowgraph</h2>
+<table><tr><th>Block</th><th>Job</th></tr>
+<tr><td><code>fmiq</code> (Python Module)</td><td>The Python program: file detection and reading, Open and file-settings dialogs,
+station scan, FM demodulator for the report and WAV export, the analysis, the matplotlib report, the archive and the manual.</td></tr>
+<tr><td><code>iq</code> variable</td><td><code>fmiq.open_iq()</code> &ndash; runs once at start-up and holds the file settings.</td></tr>
+<tr><td><code>iq_source</code> (Python Block)</td><td>Reads the file in any supported format, with loop and seek.</td></tr>
+<tr><td>Throttle</td><td>Plays at the recorded sample rate.</td></tr>
+<tr><td>Frequency Xlating FIR Filter</td><td>Tunes, filters the channel and decimates to about 200 ksps (<code>dec1</code>).</td></tr>
+<tr><td>Quadrature Demod</td><td>FM discriminator: output 1.0 = full deviation.</td></tr>
+<tr><td>Low Pass Filter, FM Deemphasis, Polyphase Arbitrary Resampler</td><td>Audio at 48 kHz.</td></tr>
+<tr><td>Multiply Const, Audio Sink</td><td>Volume and audio on/off; sound card.</td></tr>
+<tr><td>QT GUI sinks</td><td>The five display tabs.</td></tr>
+<tr><td><code>act_...</code> variables</td><td>Run the buttons' actions (on release).</td></tr></table>
+<p>Sample-rate-dependent values (<code>dec1</code>, <code>quad_rate</code>, <code>dec2</code>, <code>audio_mid</code>)
+come from <code>fmiq.plan(samp_rate)</code>, so any recording from about 48 ksps to 20 Msps works. The de-emphasis
+time constant <code>tau</code> is 50 &micro;s (UK/Europe); change it to 75e-6 for recordings from the Americas.</p>
+<p>A <b>small-blocks version</b> (<code>FM_IQ_Spectrum_Analyser_SmallBlocks_281126.grc</code>) builds the same
+processing from individual GNU Radio blocks, and a <b>standalone version</b> runs without GNU Radio.</p>
+
+<h2 id="trouble">Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Only noise / no stations</td><td>Wrong sample format. Try cu8 for RTL-SDR raw files, ci16 for 16-bit, cf32 for GNU Radio files.</td></tr>
+<tr><td>Stations mirrored (frequencies the wrong way round)</td><td>Tick <i>Swap I and Q</i> in the file-settings dialog.</td></tr>
+<tr><td>Audio too fast/slow or garbled, stations too wide/narrow</td><td>Wrong sample rate &ndash; enter the rate the recording was made at.</td></tr>
+<tr><td>Frequencies labelled wrongly but spectrum looks right</td><td>Enter the correct centre frequency.</td></tr>
+<tr><td>Distorted audio</td><td>Check you are tuned to the centre of the station; for a two-way radio or amateur signal choose <i>Narrowband FM</i>.</td></tr>
+<tr><td>Strong spike at the centre</td><td>DC offset from the receiver &ndash; ignore it, or tune away from it.</td></tr>
+<tr><td>&ldquo;clipped samples&rdquo; above 0 % in the summary</td><td>The recording was overloaded (gain too high); expect spurious signals.</td></tr>
+</table>
+
+<h2 id="licence">Licence and author</h2>
+<p>&copy; 2026 Andrew Thornett &ndash; <a href="https://astronomy.me.uk">astronomy.me.uk</a> &ndash;
+<a href="mailto:andrew@thornett.net">andrew@thornett.net</a>.<br>
+Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). You may use, study,
+share and modify it; if you distribute a modified version (or run it as a network service) you must make your
+source code available under the same licence. There is no warranty.</p>
+<h2>Version history</h2>
+<table><tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+<tr><td>V1.0</td><td>28/11/2026</td><td>First release.</td></tr></table>
+<p class="meta">FM IQ Spectrum Analyser V1.0 &ndash; 281126</p>
+</body></html>
